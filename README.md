@@ -65,6 +65,12 @@ To run your own instance backed by your own Firebase project:
           ".write": "auth != null && auth.uid === $uid"
         }
       }
+    },
+    "publicPlaylists": {
+      ".read": "auth != null",
+      "$playlistId": {
+        ".write": "auth != null && (!data.exists() ? newData.child('ownerUid').val() === auth.uid : data.child('ownerUid').val() === auth.uid) && (!newData.exists() || (newData.child('ownerUid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 120 && newData.child('tracks').exists()))"
+      }
     }
   }
 }

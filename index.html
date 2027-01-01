@@ -313,6 +313,93 @@
         color: #fffbeb;
       }
 
+      /* Guess the Theme controls & callouts */
+      .theme-mode-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        border-radius: var(--radius-md);
+        background: rgba(139, 92, 246, 0.08);
+        border: 1px solid rgba(139, 92, 246, 0.28);
+      }
+
+      .theme-mode-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .theme-points-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .select-compact {
+        width: auto;
+        min-height: 34px;
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
+
+      .theme-callout {
+        padding: 18px 20px;
+        border-radius: var(--radius-md);
+        background: rgba(139, 92, 246, 0.14);
+        border: 1px solid rgba(167, 139, 250, 0.55);
+        margin-bottom: 18px;
+      }
+
+      .theme-callout-who {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #ede9fe;
+        margin: 0 0 6px;
+      }
+
+      .theme-callout-hint {
+        font-size: 0.92rem;
+        color: #ddd6fe;
+        margin: 0 0 14px;
+      }
+
+      .theme-solved-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        background: rgba(139, 92, 246, 0.15);
+        border: 1px solid rgba(167, 139, 250, 0.45);
+        color: #ede9fe;
+        font-size: 0.94rem;
+        font-weight: 600;
+        line-height: 1.45;
+        margin-bottom: 16px;
+      }
+
+      .theme-solved-banner.is-solved {
+        background: rgba(16, 185, 129, 0.14);
+        border-color: rgba(52, 211, 153, 0.45);
+        color: #d1fae5;
+      }
+
+      .theme-solved-banner.is-active {
+        background: rgba(139, 92, 246, 0.24);
+        border-color: rgba(196, 181, 253, 0.7);
+        color: #f5f3ff;
+      }
+
       .btn-danger {
         background: var(--buzz-ready);
         color: #ffffff;
@@ -1268,6 +1355,74 @@
         cursor: not-allowed;
       }
 
+      /* Player Separate "Guess Theme" Button */
+      .theme-guess-btn {
+        width: 100%;
+        min-height: 82px;
+        border: 1px solid rgba(167, 139, 250, 0.55);
+        border-radius: var(--radius-lg);
+        padding: 16px 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        background: linear-gradient(180deg, rgba(124, 58, 237, 0.28), rgba(91, 33, 182, 0.34));
+        color: #f5f3ff;
+        box-shadow: 0 5px 0 rgba(76, 29, 149, 0.75);
+        transition: transform 80ms ease, background 150ms ease, border-color 150ms ease, box-shadow 80ms ease;
+      }
+
+      .theme-guess-btn:hover:not(:disabled) {
+        background: linear-gradient(180deg, rgba(139, 92, 246, 0.38), rgba(109, 40, 217, 0.44));
+        border-color: rgba(196, 181, 253, 0.85);
+      }
+
+      .theme-guess-btn:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 rgba(76, 29, 149, 0.75);
+      }
+
+      .theme-guess-btn.is-mine {
+        background: #064e3b;
+        border-color: rgba(52, 211, 153, 0.75);
+        color: #ecfdf5;
+        box-shadow: none;
+        cursor: default;
+      }
+
+      .theme-guess-btn.is-queued {
+        background: rgba(109, 40, 217, 0.2);
+        border-color: rgba(167, 139, 250, 0.55);
+        color: #ddd6fe;
+        box-shadow: none;
+        cursor: default;
+      }
+
+      .theme-guess-btn.is-solved {
+        background: var(--bg-elevated);
+        border-color: var(--border-subtle);
+        color: var(--text-secondary);
+        box-shadow: none;
+        cursor: default;
+      }
+
+      .theme-guess-label {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .theme-guess-sub {
+        font-size: 0.85rem;
+        opacity: 0.88;
+      }
+
       /* Footer */
       .site-footer {
         max-width: 1280px;
@@ -1411,16 +1566,34 @@
       .display-join-meta {
         display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
-        gap: 20px;
+        align-items: center;
+        gap: 16px 32px;
+      }
+
+      .display-join-divider {
+        width: 1px;
+        height: 44px;
+        background: var(--border-subtle);
+      }
+
+      @media (max-width: 640px) {
+        .display-join-divider {
+          display: none;
+        }
       }
 
       .display-join-url {
-        font-size: 1rem;
-        color: var(--text-secondary);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
       }
 
       .display-join-url strong {
+        font-family: var(--font-sans);
+        font-size: clamp(1.45rem, 3vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
         color: var(--text-primary);
       }
 
@@ -1598,6 +1771,20 @@
         color: var(--text-primary);
       }
 
+      .username-bar-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .input-compact {
+        width: 190px;
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 0.84rem;
+      }
+
       .check-row {
         display: inline-flex;
         align-items: center;
@@ -1725,6 +1912,135 @@
         flex-wrap: wrap;
         gap: 12px;
         justify-content: flex-start;
+      }
+
+      /* Community Playlists Browser Modal */
+      .community-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px auto;
+        gap: 10px;
+        align-items: center;
+      }
+
+      @media (max-width: 620px) {
+        .community-toolbar {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .community-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .community-card {
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .community-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .community-card-title {
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 4px;
+      }
+
+      .community-card-meta {
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      .community-card-theme {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .community-card-desc {
+        font-size: 0.88rem;
+        color: var(--text-primary);
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .playlist-description-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .playlist-description-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .description-textarea {
+        min-height: 62px;
+        resize: vertical;
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+
+      .community-card-matches {
+        font-size: 0.83rem;
+        color: #fde68a;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        line-height: 1.45;
+      }
+
+      .community-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .community-preview-list {
+        margin: 4px 0 0;
+        padding: 10px 12px 10px 26px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-canvas);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        max-height: 220px;
+        overflow-y: auto;
+      }
+
+      .community-preview-list strong {
+        color: var(--text-primary);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1936,6 +2252,44 @@
                 </div>
               </div>
 
+              <!-- Optional "Guess the Theme" Controls -->
+              <div class="theme-mode-bar" id="host-theme-mode-bar">
+                <div class="theme-mode-left">
+                  <label class="check-row" for="host-theme-toggle">
+                    <input type="checkbox" id="host-theme-toggle" />
+                    <span><strong>Guess the Theme</strong> (adds button on player screens)</span>
+                  </label>
+                  <div class="theme-points-wrap" id="host-theme-points-wrap">
+                    <label for="host-theme-points">Bonus Points:</label>
+                    <select id="host-theme-points" class="select select-compact">
+                      <option value="0.5">0.5 pts</option>
+                      <option value="1">1 pt</option>
+                      <option value="1.5">1.5 pts</option>
+                      <option value="2" selected>2 pts</option>
+                      <option value="3">3 pts</option>
+                      <option value="4">4 pts</option>
+                      <option value="5">5 pts</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-reset-theme">Reset Theme</button>
+              </div>
+
+              <!-- Theme Solved Banner -->
+              <div id="host-theme-solved-banner" class="theme-solved-banner is-solved hidden" role="status" aria-live="polite"></div>
+
+              <!-- Live Theme Guess Callout -->
+              <div id="host-theme-callout" class="theme-callout hidden" role="status" aria-live="assertive">
+                <p class="theme-callout-who" id="host-theme-guesser">Player wants to guess the theme!</p>
+                <p class="theme-callout-hint" id="host-theme-hint"></p>
+                <div class="stage-controls" style="margin-top: 0">
+                  <button type="button" class="btn btn-success btn-sm" id="btn-judge-theme-correct">
+                    Correct Theme (+2 pts)
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" id="btn-judge-theme-wrong">Wrong Theme</button>
+                </div>
+              </div>
+
               <!-- Partial Credit Status Banner (when one half of the song has been guessed) -->
               <div id="host-claimed-banner" class="claimed-banner hidden" role="status" aria-live="polite"></div>
 
@@ -1994,12 +2348,22 @@
                 </div>
               </div>
 
-              <!-- Google Account Bar for Saving Playlists -->
+              <!-- Google Account Bar for Saving Playlists & Public Username -->
               <div class="account-bar" id="host-account-bar">
                 <div class="account-bar-info" id="host-account-info">
                   Sign in with Google to save custom playlists to your account.
                 </div>
-                <div style="display: flex; gap: 8px; align-items: center; flex-shrink: 0">
+                <div class="username-bar-wrap">
+                  <label for="creator-username-input" class="sr-only">Optional username shown on public playlists</label>
+                  <input
+                    id="creator-username-input"
+                    type="text"
+                    class="input input-compact"
+                    placeholder="Public username (optional)"
+                    title="Optional username displayed next to your public playlists — leave blank to stay anonymous"
+                    maxlength="48"
+                  />
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-save-username">Save Name</button>
                   <button type="button" class="btn btn-secondary btn-sm" id="btn-google-signin">
                     Sign in with Google
                   </button>
@@ -2010,8 +2374,14 @@
               <div class="playlist-toolbar">
                 <label for="playlist-select" class="sr-only">Choose playlist</label>
                 <select id="playlist-select" class="select"></select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-open-community">
+                  Browse Community
+                </button>
                 <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-save-playlist">
                   Save Playlist
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-toggle-public">
+                  Make Public
                 </button>
                 <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-delete-playlist">
                   Delete Saved
@@ -2119,6 +2489,22 @@
                     <input type="checkbox" id="gemini-playlist-save" checked />
                     <span>Save this playlist to my Google account</span>
                   </label>
+                  <label class="check-row" id="gemini-public-wrap">
+                    <input type="checkbox" id="gemini-playlist-public" />
+                    <span>Share publicly in Community Playlists (others can browse &amp; play it)</span>
+                  </label>
+                  <div class="field">
+                    <label for="gemini-playlist-username" class="field-label"
+                      >Your Username (optional — shown next to public playlists; leave blank for none)</label
+                    >
+                    <input
+                      id="gemini-playlist-username"
+                      type="text"
+                      class="input"
+                      placeholder="Leave blank to stay anonymous"
+                      maxlength="48"
+                    />
+                  </div>
                   <div class="custom-loader-row">
                     <span id="gemini-import-status" class="meta-line"></span>
                     <div style="display: flex; gap: 10px">
@@ -2150,6 +2536,27 @@
                   />
                 </div>
                 <div class="field">
+                  <label for="custom-playlist-theme" class="field-label">Theme or Tags (optional — helps people find it if shared)</label>
+                  <input
+                    id="custom-playlist-theme"
+                    type="text"
+                    class="input"
+                    placeholder="e.g. 90s Britpop, acoustic covers, guitar intros"
+                    maxlength="160"
+                  />
+                </div>
+                <div class="field">
+                  <label for="custom-playlist-description" class="field-label"
+                    >Description (optional — explains the theme or notes for the Quizmaster)</label
+                  >
+                  <textarea
+                    id="custom-playlist-description"
+                    class="textarea description-textarea"
+                    placeholder="e.g. Every song has a color in its title, or every artist is from Manchester..."
+                    maxlength="500"
+                  ></textarea>
+                </div>
+                <div class="field">
                   <label for="custom-playlist-input" class="field-label">YouTube Playlist URL / ID or JSON Array</label>
                   <textarea
                     id="custom-playlist-input"
@@ -2161,12 +2568,61 @@
                   <input type="checkbox" id="custom-playlist-save" checked />
                   <span>Save this playlist to my Google account</span>
                 </label>
+                <label class="check-row" id="custom-public-wrap">
+                  <input type="checkbox" id="custom-playlist-public" />
+                  <span>Share publicly in Community Playlists (others can browse &amp; play it)</span>
+                </label>
+                <div class="field">
+                  <label for="custom-playlist-username" class="field-label"
+                    >Your Username (optional — shown next to public playlists; leave blank for none)</label
+                  >
+                  <input
+                    id="custom-playlist-username"
+                    type="text"
+                    class="input"
+                    placeholder="Leave blank to stay anonymous"
+                    maxlength="48"
+                  />
+                </div>
                 <div class="custom-loader-row">
                   <span id="custom-loader-status" class="meta-line"></span>
                   <div style="display: flex; gap: 10px">
                     <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-custom">Cancel</button>
                     <button type="button" class="btn btn-primary btn-sm" id="btn-load-custom">Load Playlist</button>
                   </div>
+                </div>
+              </div>
+
+              <!-- Playlist Description & Theme/Tags Editor (Quizmaster-only) -->
+              <div class="playlist-description-box" id="playlist-description-box">
+                <div class="playlist-description-header">
+                  <label for="playlist-description-input" class="field-label" style="margin: 0">
+                    Playlist Description (optional — Quizmaster notes / hidden theme)
+                  </label>
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span id="playlist-description-status" class="meta-line"></span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-save-description">
+                      Save Details
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  id="playlist-description-input"
+                  class="textarea description-textarea"
+                  placeholder="Optional description or explanation of this playlist's theme for the Quizmaster..."
+                  maxlength="500"
+                ></textarea>
+                <div class="field" style="margin: 0">
+                  <label for="playlist-theme-input" class="field-label" style="margin-bottom: 4px">
+                    Theme / Search Tags (optional — leave blank to hide on Community card)
+                  </label>
+                  <input
+                    id="playlist-theme-input"
+                    type="text"
+                    class="input"
+                    placeholder="e.g. 80s, couples, duos, rock, soul"
+                    maxlength="160"
+                  />
                 </div>
               </div>
 
@@ -2287,6 +2743,17 @@
               <span class="buzzer-sub" id="buzzer-sub">Keep your thumb ready when the music drops.</span>
             </button>
 
+            <!-- Separate "Guess Theme" Button (shown only when Quizmaster toggles Guess the Theme on) -->
+            <button
+              type="button"
+              id="btn-guess-theme"
+              class="theme-guess-btn hidden"
+              aria-live="polite"
+            >
+              <span class="theme-guess-label" id="theme-guess-label">Guess Theme</span>
+              <span class="theme-guess-sub" id="theme-guess-sub">Think you know what connects these songs?</span>
+            </button>
+
             <!-- Live Round Buzz Order (shown when players buzz in) -->
             <div id="player-buzz-queue-card" class="panel hidden" style="padding: 16px 18px">
               <div class="buzz-queue-title" style="margin-bottom: 10px">Buzz Order &amp; Reaction Times</div>
@@ -2336,12 +2803,14 @@
         <div id="display-arena" class="hidden">
           <div class="panel display-header">
             <div class="display-join-meta">
-              <div class="room-code-block">
-                <span class="room-code-label">Join with Room Code</span>
-                <span class="room-code-value" id="display-room-code">----</span>
-              </div>
               <div class="display-join-url">
-                Players join on their phone or computer at <strong id="display-site-host"></strong>
+                <span class="room-code-label">Join on your phone or computer</span>
+                <strong id="display-site-host">monikerthatsong.app</strong>
+              </div>
+              <div class="display-join-divider" aria-hidden="true"></div>
+              <div class="room-code-block">
+                <span class="room-code-label">Room Code</span>
+                <span class="room-code-value" id="display-room-code">----</span>
               </div>
             </div>
             <div class="room-header-actions">
@@ -2359,6 +2828,7 @@
                 <p class="display-subline" id="display-subline">
                   Join on your phone or computer and get ready to buzz in when the music starts.
                 </p>
+                <div id="display-theme-banner" class="theme-solved-banner hidden" role="status" aria-live="polite" style="margin: 14px auto 0; max-width: 680px; justify-content: center"></div>
                 <div id="display-claimed-banner" class="claimed-banner hidden" role="status" aria-live="polite" style="margin: 14px auto 0; max-width: 680px"></div>
                 <div id="display-eq" class="eq-bars hidden" aria-hidden="true">
                   <span class="eq-bar"></span>
@@ -2482,6 +2952,13 @@
                 the other part, you still earn <strong>+0.5 points</strong>—but you are locked out from buzzing in again
                 on that song while the music continues so other players can compete for the remaining half-point.
               </li>
+              <li>
+                <strong>Guess the Theme (Optional Bonus):</strong> For mystery-themed playlists, the Quizmaster may turn
+                on <strong>Guess the Theme</strong>, which adds a separate <strong>Guess Theme</strong> button below
+                your buzzer. Tap it anytime—even between songs—if you figure out the hidden link connecting the songs to
+                compete for bonus points. <em>Note: not every playlist has a hidden theme, so this button only appears
+                when the Quizmaster enables it.</em>
+              </li>
             </ol>
           </section>
 
@@ -2499,6 +2976,14 @@
                 #2 in queue—so others can buzz in for the remaining half),
                 <strong>Wrong</strong> (locks them out with no points and passes the turn or resumes the song), or
                 <strong>Reveal Song</strong>.
+              </li>
+              <li>
+                <strong>Optional "Guess the Theme" Mode:</strong> If your playlist has a secret connection (like songs
+                with colors in the title, or covers of songs by the same band), toggle <strong>Guess the Theme</strong>
+                on in your stage panel and pick how many <strong>Bonus Points</strong> it's worth. Leave it
+                <strong>off</strong> for playlists where theme guessing isn't appropriate (such as straightforward
+                decade, genre, or movie soundtrack lists). When a player taps <strong>Guess Theme</strong>, you can
+                judge it right or wrong directly on your console.
               </li>
               <li>
                 After a reveal, the round's full buzz-time leaderboard stays on screen. Click
@@ -2522,7 +3007,11 @@
               </li>
               <li>
                 Click <strong>Sign in with Google</strong> in the Playlist Cue Sheet to save your custom and edited
-                playlists to your account across devices.
+                playlists to your account across devices. You can also check <strong>Share publicly in Community Playlists</strong>
+                (or click <strong>Make Public</strong> on any custom playlist) so other hosts can discover it via
+                <strong>Browse Community</strong>—searchable by playlist name, theme, song title, or artist. Optionally
+                enter a <strong>Public Username</strong> to display next to your shared playlists, or leave it blank to
+                stay anonymous.
               </li>
             </ol>
             <p class="guide-tip">
@@ -2534,6 +3023,52 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-primary btn-sm" id="btn-close-guide-bottom">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Public Playlists Browser Modal -->
+    <div
+      id="community-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="community-modal-title"
+    >
+      <div class="modal-dialog" style="max-width: 780px">
+        <div class="modal-header">
+          <h2 class="modal-title" id="community-modal-title">Community Playlists</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-community-top" aria-label="Close community playlists">
+            Close
+          </button>
+        </div>
+        <div class="modal-body" style="gap: 16px">
+          <p class="custom-loader-help" style="margin: 0">
+            Browse playlists shared by other hosts, or search by <strong>playlist name</strong>, <strong>theme</strong>,
+            <strong>song title</strong>, or <strong>artist</strong>. Loading a playlist adds it to your dropdown for this session.
+          </p>
+          <div class="community-toolbar">
+            <label for="community-search-input" class="sr-only">Search community playlists</label>
+            <input
+              id="community-search-input"
+              type="search"
+              class="input"
+              placeholder="Search by theme, song title, artist, or playlist name..."
+              autocomplete="off"
+            />
+            <label for="community-sort-select" class="sr-only">Sort community playlists</label>
+            <select id="community-sort-select" class="select">
+              <option value="alpha" selected>A–Z</option>
+              <option value="newest">Newest First</option>
+              <option value="tracks">Most Tracks</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-community">Refresh</button>
+          </div>
+          <div id="community-status" class="meta-line"></div>
+          <div id="community-list" class="community-list"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-close-community-bottom">Done</button>
         </div>
       </div>
     </div>
@@ -2555,12 +3090,74 @@ const firebaseConfig = {
 };
 
       /* ============================================================================
-         2. BUILT-IN SAMPLE PLAYLISTS (6 PLAYLISTS x 10 TRACKS EACH)
+         2. BUILT-IN DEFAULT PLAYLISTS & CURATED COMMUNITY PLAYLISTS
          ============================================================================ */
       const SAMPLE_PLAYLISTS = [
         {
+          id: "rock-soul-60s-70s",
+          name: "60s & 70s Rock & Soul",
+          description: "Classic rock, disco, funk, and Motown/soul hits from the 1960s and 1970s.",
+          tracks: [
+            { id: "rs1", title: "September", artist: "Earth, Wind & Fire", youtubeVideoId: "131OjWrdYwc", startSeconds: 0 },
+            { id: "rs2", title: "Dancing Queen", artist: "ABBA", youtubeVideoId: "xFrGuyw1V8s", startSeconds: 0 },
+            { id: "rs3", title: "Stayin' Alive", artist: "Bee Gees", youtubeVideoId: "I_izvAbhExY", startSeconds: 0 },
+            { id: "rs4", title: "Dreams", artist: "Fleetwood Mac", youtubeVideoId: "Y3ywicffOj4", startSeconds: 0 },
+            { id: "rs5", title: "Superstition", artist: "Stevie Wonder", youtubeVideoId: "0CFuCYNx-1g", startSeconds: 0 },
+            { id: "rs6", title: "Respect", artist: "Aretha Franklin", youtubeVideoId: "6FOUqQt3Kg0", startSeconds: 0 },
+            { id: "rs7", title: "Ain't No Mountain High Enough", artist: "Marvin Gaye & Tammi Terrell", youtubeVideoId: "IC5PL0XImjw", startSeconds: 0 },
+            { id: "rs8", title: "Fortunate Son", artist: "Creedence Clearwater Revival", youtubeVideoId: "ZWijx_AgPiA", startSeconds: 0 },
+            { id: "rs9", title: "Mr. Blue Sky", artist: "Electric Light Orchestra", youtubeVideoId: "bJ8Sz8CJY5g", startSeconds: 0 },
+            { id: "rs10", title: "Hotel California", artist: "Eagles", youtubeVideoId: "BciS5krYL80", startSeconds: 0 },
+          ],
+        },
+        {
+          id: "movie-tv-soundtracks",
+          name: "Movie & TV Soundtracks",
+          description: "Instantly recognizable blockbuster film themes and iconic TV soundtrack music.",
+          tracks: [
+            { id: "mv1", title: "Star Wars (Main Theme)", artist: "John Williams", youtubeVideoId: "kDLmwv9fXTM", startSeconds: 0 },
+            { id: "mv2", title: "Jurassic Park (Main Theme)", artist: "John Williams", youtubeVideoId: "suZE-dzuS_M", startSeconds: 0 },
+            { id: "mv3", title: "Hedwig's Theme (Harry Potter)", artist: "John Williams", youtubeVideoId: "wtHra9tFISY", startSeconds: 0 },
+            { id: "mv4", title: "Mission: Impossible Theme", artist: "Lalo Schifrin", youtubeVideoId: "O07WucFwdq8", startSeconds: 0 },
+            { id: "mv5", title: "The Pink Panther Theme", artist: "Henry Mancini", youtubeVideoId: "VyZiIuMufTA", startSeconds: 0 },
+            { id: "mv6", title: "He's a Pirate (Pirates of the Caribbean)", artist: "Klaus Badelt & Hans Zimmer", youtubeVideoId: "BuYf0taXoNw", startSeconds: 0 },
+            { id: "mv7", title: "Gonna Fly Now (Theme from Rocky)", artist: "Bill Conti", youtubeVideoId: "AxWejrVYcCg", startSeconds: 0 },
+            { id: "mv8", title: "The Raiders March (Indiana Jones)", artist: "John Williams", youtubeVideoId: "bC77czRbjd0", startSeconds: 0 },
+            { id: "mv9", title: "The James Bond Theme", artist: "John Barry", youtubeVideoId: "TZp6iKJ4iB4", startSeconds: 0 },
+            { id: "mv10", title: "Ghostbusters", artist: "Ray Parker Jr.", youtubeVideoId: "Fe93CLbHjxQ", startSeconds: 0 },
+          ],
+        },
+        {
+          id: "style-swapped-covers",
+          name: "Style Swapped: Iconic Genre-Bending Covers",
+          description: "Famous songs reimagined in a totally different musical genre (lounge, swing, bossa nova, rock, or acoustic covers). Great for Guess the Theme!",
+          tracks: [
+            { id: "ss1", title: "Wonderwall", artist: "The Mike Flowers Pops", youtubeVideoId: "NTfZshkNZRw", startSeconds: 0 },
+            { id: "ss2", title: "Sabbath Bloody Sabbath", artist: "The Cardigans", youtubeVideoId: "tAQySqynXCM", startSeconds: 0 },
+            { id: "ss3", title: "The Sound of Silence", artist: "Disturbed", youtubeVideoId: "u9Dg-g7t2l4", startSeconds: 0 },
+            { id: "ss4", title: "Hurt", artist: "Johnny Cash", youtubeVideoId: "8AHCfZTRGiI", startSeconds: 0 },
+            { id: "ss5", title: "Creep", artist: "Postmodern Jukebox ft. Haley Reinhart", youtubeVideoId: "m3lF2qEA2cw", startSeconds: 0 },
+            { id: "ss6", title: "Smooth Criminal", artist: "Alien Ant Farm", youtubeVideoId: "CDl9ZMfj6aE", startSeconds: 0 },
+            { id: "ss7", title: "Killing Me Softly With His Song", artist: "Fugees", youtubeVideoId: "oKOtzIo-uYw", startSeconds: 0 },
+            { id: "ss8", title: "I Will Survive", artist: "CAKE", youtubeVideoId: "f9rCUQjmkxU", startSeconds: 0 },
+            { id: "ss9", title: "Toxic", artist: "Yael Naim", youtubeVideoId: "_Zugm6S_Mcw", startSeconds: 0 },
+            { id: "ss10", title: "Smells Like Teen Spirit", artist: "Paul Anka", youtubeVideoId: "RpB1yuQmp9I", startSeconds: 0 },
+            { id: "ss11", title: "The Boys of Summer", artist: "The Ataris", youtubeVideoId: "47FRn_ye5lc", startSeconds: 0 },
+            { id: "ss12", title: "Heart of Glass", artist: "Nouvelle Vague", youtubeVideoId: "hmHok6t_D-w", startSeconds: 0 },
+          ],
+        },
+      ];
+
+      const CURATED_COMMUNITY_PLAYLISTS = [
+        {
           id: "pub-classics-80s-90s",
           name: "80s & 90s Pub Classics",
+          theme: "80s, 90s, Rock, Pop, Sing-Along, Pub Classics",
+          description: "Crowd-pleasing 1980s and 1990s rock, pop, and sing-along pub anthems.",
+          ownerUid: "curated",
+          creatorName: "Moniker That Song",
+          isPublic: true,
+          updatedAt: 0,
           tracks: [
             { id: "c1", title: "Take On Me", artist: "a-ha", youtubeVideoId: "djV11Xbc914", startSeconds: 0 },
             { id: "c2", title: "Never Gonna Give You Up", artist: "Rick Astley", youtubeVideoId: "dQw4w9WgXcQ", startSeconds: 0 },
@@ -2577,6 +3174,12 @@ const firebaseConfig = {
         {
           id: "modern-anthems-2000s",
           name: "2000s & Modern Anthems",
+          theme: "2000s, 2010s, Pop, Dance, Party Anthems",
+          description: "Chart-topping pop, indie, and dance hits from the 2000s through today.",
+          ownerUid: "curated",
+          creatorName: "Moniker That Song",
+          isPublic: true,
+          updatedAt: 0,
           tracks: [
             { id: "m1", title: "Mr. Brightside", artist: "The Killers", youtubeVideoId: "gGdGFtwCNBE", startSeconds: 0 },
             { id: "m2", title: "I Want It That Way", artist: "Backstreet Boys", youtubeVideoId: "4fndeDfaWCg", startSeconds: 0 },
@@ -2593,6 +3196,12 @@ const firebaseConfig = {
         {
           id: "classical-masterpieces",
           name: "Classical Masterpieces",
+          theme: "Classical, Orchestral, Piano, Baroque, Romantic, Composers",
+          description: "Famous orchestral and solo piano works by Mozart, Bach, Beethoven, Vivaldi, Chopin, and more.",
+          ownerUid: "curated",
+          creatorName: "Moniker That Song",
+          isPublic: true,
+          updatedAt: 0,
           tracks: [
             { id: "cl1", title: "Eine kleine Nachtmusik", artist: "Wolfgang Amadeus Mozart", youtubeVideoId: "xp6zA499gls", startSeconds: 0 },
             { id: "cl2", title: "Toccata and Fugue in D Minor", artist: "Johann Sebastian Bach", youtubeVideoId: "ho9rZjlsyYY", startSeconds: 0 },
@@ -2607,40 +3216,14 @@ const firebaseConfig = {
           ],
         },
         {
-          id: "movie-tv-soundtracks",
-          name: "Movie & TV Soundtracks",
-          tracks: [
-            { id: "mv1", title: "Star Wars (Main Theme)", artist: "John Williams", youtubeVideoId: "kDLmwv9fXTM", startSeconds: 0 },
-            { id: "mv2", title: "Jurassic Park (Main Theme)", artist: "John Williams", youtubeVideoId: "suZE-dzuS_M", startSeconds: 0 },
-            { id: "mv3", title: "Hedwig's Theme (Harry Potter)", artist: "John Williams", youtubeVideoId: "wtHra9tFISY", startSeconds: 0 },
-            { id: "mv4", title: "Mission: Impossible Theme", artist: "Lalo Schifrin", youtubeVideoId: "O07WucFwdq8", startSeconds: 0 },
-            { id: "mv5", title: "The Pink Panther Theme", artist: "Henry Mancini", youtubeVideoId: "VyZiIuMufTA", startSeconds: 0 },
-            { id: "mv6", title: "He's a Pirate (Pirates of the Caribbean)", artist: "Klaus Badelt & Hans Zimmer", youtubeVideoId: "BuYf0taXoNw", startSeconds: 0 },
-            { id: "mv7", title: "Gonna Fly Now (Theme from Rocky)", artist: "Bill Conti", youtubeVideoId: "AxWejrVYcCg", startSeconds: 0 },
-            { id: "mv8", title: "The Raiders March (Indiana Jones)", artist: "John Williams", youtubeVideoId: "bC77czRbjd0", startSeconds: 0 },
-            { id: "mv9", title: "The James Bond Theme", artist: "John Barry", youtubeVideoId: "TZp6iKJ4iB4", startSeconds: 0 },
-            { id: "mv10", title: "Ghostbusters", artist: "Ray Parker Jr.", youtubeVideoId: "Fe93CLbHjxQ", startSeconds: 0 },
-          ],
-        },
-        {
-          id: "rock-soul-60s-70s",
-          name: "60s & 70s Rock & Soul",
-          tracks: [
-            { id: "rs1", title: "September", artist: "Earth, Wind & Fire", youtubeVideoId: "131OjWrdYwc", startSeconds: 0 },
-            { id: "rs2", title: "Dancing Queen", artist: "ABBA", youtubeVideoId: "xFrGuyw1V8s", startSeconds: 0 },
-            { id: "rs3", title: "Stayin' Alive", artist: "Bee Gees", youtubeVideoId: "I_izvAbhExY", startSeconds: 0 },
-            { id: "rs4", title: "Dreams", artist: "Fleetwood Mac", youtubeVideoId: "Y3ywicffOj4", startSeconds: 0 },
-            { id: "rs5", title: "Superstition", artist: "Stevie Wonder", youtubeVideoId: "0CFuCYNx-1g", startSeconds: 0 },
-            { id: "rs6", title: "Respect", artist: "Aretha Franklin", youtubeVideoId: "6FOUqQt3Kg0", startSeconds: 0 },
-            { id: "rs7", title: "Ain't No Mountain High Enough", artist: "Marvin Gaye & Tammi Terrell", youtubeVideoId: "IC5PL0XImjw", startSeconds: 0 },
-            { id: "rs8", title: "Fortunate Son", artist: "Creedence Clearwater Revival", youtubeVideoId: "ZWijx_AgPiA", startSeconds: 0 },
-            { id: "rs9", title: "Mr. Blue Sky", artist: "Electric Light Orchestra", youtubeVideoId: "bJ8Sz8CJY5g", startSeconds: 0 },
-            { id: "rs10", title: "Hotel California", artist: "Eagles", youtubeVideoId: "BciS5krYL80", startSeconds: 0 },
-          ],
-        },
-        {
           id: "one-hit-wonders",
           name: "One-Hit Wonders",
+          theme: "80s, 90s, 2000s, One-Hit Wonders, Pop, Rock, Throwbacks",
+          description: "Massive breakout hits from artists best remembered for a single iconic chart-topper.",
+          ownerUid: "curated",
+          creatorName: "Moniker That Song",
+          isPublic: true,
+          updatedAt: 0,
           tracks: [
             { id: "oh1", title: "Come On Eileen", artist: "Dexys Midnight Runners", youtubeVideoId: "GbpnAGajyMc", startSeconds: 0 },
             { id: "oh2", title: "Walking on Sunshine", artist: "Katrina & The Waves", youtubeVideoId: "iPUmE-tne5U", startSeconds: 0 },
@@ -2652,24 +3235,6 @@ const firebaseConfig = {
             { id: "oh8", title: "Mambo No. 5", artist: "Lou Bega", youtubeVideoId: "EK_LN3XEcnw", startSeconds: 0 },
             { id: "oh9", title: "Somebody That I Used to Know", artist: "Gotye ft. Kimbra", youtubeVideoId: "8UVNT4wvIGY", startSeconds: 0 },
             { id: "oh10", title: "Torn", artist: "Natalie Imbruglia", youtubeVideoId: "VV1XWJN3nJo", startSeconds: 0 },
-          ],
-        },
-        {
-          id: "style-swapped-covers",
-          name: "Style Swapped: Iconic Genre-Bending Covers",
-          tracks: [
-            { id: "ss1", title: "Wonderwall", artist: "The Mike Flowers Pops", youtubeVideoId: "NTfZshkNZRw", startSeconds: 0 },
-            { id: "ss2", title: "Sabbath Bloody Sabbath", artist: "The Cardigans", youtubeVideoId: "tAQySqynXCM", startSeconds: 0 },
-            { id: "ss3", title: "The Sound of Silence", artist: "Disturbed", youtubeVideoId: "u9Dg-g7t2l4", startSeconds: 0 },
-            { id: "ss4", title: "Hurt", artist: "Johnny Cash", youtubeVideoId: "8AHCfZTRGiI", startSeconds: 0 },
-            { id: "ss5", title: "Creep", artist: "Postmodern Jukebox ft. Haley Reinhart", youtubeVideoId: "m3lF2qEA2cw", startSeconds: 0 },
-            { id: "ss6", title: "Smooth Criminal", artist: "Alien Ant Farm", youtubeVideoId: "CDl9ZMfj6aE", startSeconds: 0 },
-            { id: "ss7", title: "Killing Me Softly With His Song", artist: "Fugees", youtubeVideoId: "oKOtzIo-uYw", startSeconds: 0 },
-            { id: "ss8", title: "I Will Survive", artist: "CAKE", youtubeVideoId: "f9rCUQjmkxU", startSeconds: 0 },
-            { id: "ss9", title: "Toxic", artist: "Yael Naim", youtubeVideoId: "_Zugm6S_Mcw", startSeconds: 0 },
-            { id: "ss10", title: "Smells Like Teen Spirit", artist: "Paul Anka", youtubeVideoId: "RpB1yuQmp9I", startSeconds: 0 },
-            { id: "ss11", title: "The Boys of Summer", artist: "The Ataris", youtubeVideoId: "47FRn_ye5lc", startSeconds: 0 },
-            { id: "ss12", title: "Heart of Glass", artist: "Nouvelle Vague", youtubeVideoId: "hmHok6t_D-w", startSeconds: 0 },
           ],
         },
       ];
@@ -2826,6 +3391,9 @@ const firebaseConfig = {
             lockedOutPlayers: null,
             revealedTrack: null,
             players: null,
+            themeGuessEnabled: Boolean(state.themeGuessEnabled),
+            themePoints: Number(state.themePoints) || 2,
+            themeSolvedBy: null,
           };
           if (isFirebaseConfigured) {
             await fbMod.set(fbMod.ref(fbDb, `rooms/${code}`), initialRoom);
@@ -2887,6 +3455,22 @@ const firebaseConfig = {
               room.players[uid] = { name, score: 0, joinedAt: Date.now() };
             }
             writeLocalRoom(code, room);
+          }
+        },
+
+        async submitThemeGuess(code, uid) {
+          if (!code || !uid) return false;
+          if (isFirebaseConfigured) {
+            const playerRef = fbMod.ref(fbDb, `rooms/${code}/players/${uid}`);
+            await fbMod.update(playerRef, { themeBuzzAt: fbMod.serverTimestamp() });
+            return true;
+          } else {
+            const room = readLocalRoom(code);
+            if (!room || !room.players || !room.players[uid]) return false;
+            if (room.players[uid].themeBuzzAt) return false;
+            room.players[uid].themeBuzzAt = Date.now();
+            writeLocalRoom(code, room);
+            return true;
           }
         },
 
@@ -2975,9 +3559,13 @@ const firebaseConfig = {
             .filter((pl) => pl && pl.id && Array.isArray(pl.tracks) && pl.tracks.length > 0)
             .map((pl) => ({
               id: String(pl.id),
-              name: String(pl.name || "Saved Playlist").slice(0, 60),
+              name: String(pl.name || "Saved Playlist").slice(0, 80),
+              theme: String(pl.theme || "").slice(0, 160),
+              description: String(pl.description || "").trim().slice(0, 500),
               tracks: pl.tracks.slice(0, 100),
               isSaved: true,
+              isPublic: Boolean(pl.isPublic),
+              ownerUid: uid,
               updatedAt: Number(pl.updatedAt) || 0,
             }))
             .sort((a, b) => b.updatedAt - a.updatedAt);
@@ -2990,7 +3578,10 @@ const firebaseConfig = {
           const safeId = String(playlist.id).replace(/[.#$\[\]\/]/g, "_").slice(0, 64);
           const payload = {
             id: safeId,
-            name: String(playlist.name || "Saved Playlist").trim().slice(0, 60),
+            name: String(playlist.name || "Saved Playlist").trim().slice(0, 80),
+            theme: String(playlist.theme || "").trim().slice(0, 160),
+            description: String(playlist.description || "").trim().slice(0, 500),
+            isPublic: Boolean(playlist.isPublic),
             updatedAt: fbMod.serverTimestamp(),
             tracks: playlist.tracks.slice(0, 100).map((t, idx) => ({
               id: String(t.id || `t_${idx}`).slice(0, 64),
@@ -3008,6 +3599,104 @@ const firebaseConfig = {
           if (!isFirebaseConfigured || !uid) return;
           const safeId = String(playlistId).replace(/[.#$\[\]\/]/g, "_").slice(0, 64);
           await fbMod.remove(fbMod.ref(fbDb, `users/${uid}/playlists/${safeId}`));
+        },
+
+        async loadPublicPlaylists() {
+          if (isFirebaseConfigured) {
+            await this.ensureAuth();
+            const snap = await fbMod.get(fbMod.ref(fbDb, "publicPlaylists"));
+            if (!snap.exists()) return [];
+            const val = snap.val();
+            return Object.values(val)
+              .filter((pl) => pl && pl.id && Array.isArray(pl.tracks) && pl.tracks.length > 0)
+              .map((pl) => ({
+                id: String(pl.id),
+                name: String(pl.name || "Community Playlist").slice(0, 120),
+                theme: String(pl.theme || "").slice(0, 160),
+                description: String(pl.description || "").trim().slice(0, 500),
+                ownerUid: String(pl.ownerUid || ""),
+                creatorName: String(pl.creatorName || "").trim().slice(0, 48),
+                tracks: pl.tracks.slice(0, 100),
+                isPublic: true,
+                updatedAt: Number(pl.updatedAt) || 0,
+              }));
+          } else {
+            try {
+              const raw = localStorage.getItem("moniker_public_playlists_v1");
+              const parsed = raw ? JSON.parse(raw) : [];
+              return Array.isArray(parsed) ? parsed : [];
+            } catch {
+              return [];
+            }
+          }
+        },
+
+        async publishPublicPlaylist(uid, playlist, creatorName) {
+          const safeId = String(playlist.id).replace(/[.#$\[\]\/]/g, "_").slice(0, 64);
+          const cleanTracks = playlist.tracks.slice(0, 100).map((t, idx) => ({
+            id: String(t.id || `t_${idx}`).slice(0, 64),
+            title: String(t.title || `Track ${idx + 1}`).slice(0, 120),
+            artist: String(t.artist || "Unknown Artist").slice(0, 120),
+            youtubeVideoId: String(t.youtubeVideoId || "").slice(0, 20),
+            startSeconds: Math.max(0, Math.floor(Number(t.startSeconds) || 0)),
+          }));
+          const payload = {
+            id: safeId,
+            name: String(playlist.name || "Community Playlist").trim().slice(0, 120),
+            theme: String(playlist.theme || "").trim().slice(0, 160),
+            description: String(playlist.description || "").trim().slice(0, 500),
+            ownerUid: uid,
+            creatorName: String(creatorName || "").trim().slice(0, 48),
+            tracks: cleanTracks,
+            updatedAt: isFirebaseConfigured ? fbMod.serverTimestamp() : Date.now(),
+          };
+          if (isFirebaseConfigured) {
+            await this.ensureAuth();
+            await fbMod.set(fbMod.ref(fbDb, `publicPlaylists/${safeId}`), payload);
+          } else {
+            const existing = await this.loadPublicPlaylists();
+            const next = [...existing.filter((p) => p.id !== safeId), { ...payload, isPublic: true }];
+            localStorage.setItem("moniker_public_playlists_v1", JSON.stringify(next));
+          }
+          return safeId;
+        },
+
+        async updateOwnedPublicPlaylistsCreatorName(uid, creatorName) {
+          if (!uid) return 0;
+          const cleanName = String(creatorName || "").trim().slice(0, 48);
+          const allPublic = await this.loadPublicPlaylists();
+          const owned = allPublic.filter((pl) => pl.ownerUid === uid);
+          if (!owned.length) return 0;
+
+          if (isFirebaseConfigured) {
+            await this.ensureAuth();
+            await Promise.all(
+              owned.map((pl) => {
+                const safeId = String(pl.id).replace(/[.#$\[\]\/]/g, "_").slice(0, 64);
+                return fbMod.update(fbMod.ref(fbDb, `publicPlaylists/${safeId}`), {
+                  creatorName: cleanName,
+                });
+              })
+            );
+          } else {
+            const next = allPublic.map((pl) =>
+              pl.ownerUid === uid ? { ...pl, creatorName: cleanName } : pl
+            );
+            localStorage.setItem("moniker_public_playlists_v1", JSON.stringify(next));
+          }
+          return owned.length;
+        },
+
+        async unpublishPublicPlaylist(playlistId) {
+          const safeId = String(playlistId).replace(/[.#$\[\]\/]/g, "_").slice(0, 64);
+          if (isFirebaseConfigured) {
+            await this.ensureAuth();
+            await fbMod.remove(fbMod.ref(fbDb, `publicPlaylists/${safeId}`));
+          } else {
+            const existing = await this.loadPublicPlaylists();
+            const next = existing.filter((p) => p.id !== safeId);
+            localStorage.setItem("moniker_public_playlists_v1", JSON.stringify(next));
+          }
         },
       };
 
@@ -3494,6 +4183,10 @@ const firebaseConfig = {
         lastRevealedTrackId: null,
         playedTrackIds: new Set(),
         lastHandledBuzzerKey: null,
+        lastHandledThemeBuzzKey: null,
+        pausedForThemeBuzz: false,
+        themeGuessEnabled: false,
+        themePoints: 2,
         playbackStartedAt: null,
         timerInterval: null,
         blurSpoilers: false,
@@ -3506,12 +4199,14 @@ const firebaseConfig = {
         displayAudioEnabledOnThisTab: false,
         displayHeartbeatInterval: null,
         displayLastBuzzerKey: null,
+        displayLastThemeBuzzKey: null,
 
         // Player state
         playerName: "",
         joinedRoomCode: null,
         lastVibratedBuzzerKey: null,
         buzzingInFlight: false,
+        themeGuessInFlight: false,
       };
 
       const views = {
@@ -3906,6 +4601,133 @@ const firebaseConfig = {
         });
       }
 
+      function getThemeQueue(room) {
+        if (!room || !room.players || typeof room.players !== "object") return [];
+        return Object.entries(room.players)
+          .filter(([, p]) => p && typeof p.themeBuzzAt === "number" && p.themeBuzzAt > 0)
+          .map(([uid, p]) => ({
+            uid,
+            name: p.name || "Player",
+            themeBuzzAt: Number(p.themeBuzzAt) || 0,
+            score: Number(p.score) || 0,
+          }))
+          .sort((a, b) => a.themeBuzzAt - b.themeBuzzAt || a.uid.localeCompare(b.uid));
+      }
+
+      function buildClearThemeBuzzPatch(room) {
+        const patch = {};
+        if (room && room.players && typeof room.players === "object") {
+          Object.entries(room.players).forEach(([uid, p]) => {
+            if (p && p.themeBuzzAt) {
+              patch[`players/${uid}/themeBuzzAt`] = null;
+            }
+          });
+        }
+        return patch;
+      }
+
+      async function handleHostThemeToggle() {
+        const enabled = Boolean(document.getElementById("host-theme-toggle")?.checked);
+        const pts = Number(document.getElementById("host-theme-points")?.value) || 2;
+        state.themeGuessEnabled = enabled;
+        state.themePoints = pts;
+        if (!state.roomCode) {
+          renderHostStage();
+          return;
+        }
+        const patch = {
+          themeGuessEnabled: enabled,
+          themePoints: pts,
+        };
+        if (!enabled) {
+          patch.themeSolvedBy = null;
+          Object.assign(patch, buildClearThemeBuzzPatch(state.roomData));
+          state.pausedForThemeBuzz = false;
+        }
+        try {
+          await dbApi.updateRoom(state.roomCode, patch);
+        } catch (err) {
+          showGlobalError(`Could not update Guess the Theme setting: ${err.message}`);
+        }
+      }
+
+      async function handleHostThemePointsChange() {
+        const pts = Number(document.getElementById("host-theme-points")?.value) || 2;
+        state.themePoints = pts;
+        if (!state.roomCode) {
+          renderHostStage();
+          return;
+        }
+        try {
+          await dbApi.updateRoom(state.roomCode, { themePoints: pts });
+        } catch (err) {
+          showGlobalError(`Could not update Theme Points: ${err.message}`);
+        }
+      }
+
+      async function hostJudgeThemeCorrect() {
+        if (!state.roomCode || !state.roomData) return;
+        const themeQueue = getThemeQueue(state.roomData);
+        const guesser = themeQueue[0];
+        if (!guesser) return;
+
+        const pts = Number(state.roomData.themePoints) || state.themePoints || 2;
+        const currentScore = Number(state.roomData.players?.[guesser.uid]?.score) || 0;
+        const newScore = roundHalf(currentScore + pts);
+        const patch = {
+          [`players/${guesser.uid}/score`]: newScore,
+          themeSolvedBy: {
+            uid: guesser.uid,
+            name: guesser.name,
+            points: pts,
+          },
+          ...buildClearThemeBuzzPatch(state.roomData),
+        };
+        state.pausedForThemeBuzz = false;
+        playFx("correct");
+        try {
+          await dbApi.updateRoom(state.roomCode, patch);
+        } catch (err) {
+          showGlobalError(`Could not award theme points: ${err.message}`);
+        }
+      }
+
+      async function hostJudgeThemeWrong() {
+        if (!state.roomCode || !state.roomData) return;
+        const themeQueue = getThemeQueue(state.roomData);
+        const guesser = themeQueue[0];
+        if (!guesser) return;
+
+        const hasNextThemeGuesser = themeQueue.length > 1;
+        playFx("wrong");
+        try {
+          await dbApi.updateRoom(state.roomCode, {
+            [`players/${guesser.uid}/themeBuzzAt`]: null,
+          });
+          if (!hasNextThemeGuesser && state.pausedForThemeBuzz && state.roomData?.state === "PLAYING") {
+            state.pausedForThemeBuzz = false;
+            controlResume();
+          }
+        } catch (err) {
+          showGlobalError(`Could not clear theme guess: ${err.message}`);
+        }
+      }
+
+      async function hostResetTheme(silent = false) {
+        if (!state.roomCode || !state.roomData) return;
+        const patch = {
+          themeSolvedBy: null,
+          ...buildClearThemeBuzzPatch(state.roomData),
+        };
+        state.pausedForThemeBuzz = false;
+        state.lastHandledThemeBuzzKey = null;
+        try {
+          await dbApi.updateRoom(state.roomCode, patch);
+        } catch (err) {
+          if (!silent) showGlobalError(`Could not reset theme state: ${err.message}`);
+        }
+      }
+
       function onHostRoomUpdate(roomData) {
         if (!roomData) return;
 
@@ -3933,6 +4755,23 @@ const firebaseConfig = {
           }
         } else {
           state.lastHandledBuzzerKey = null;
+        }
+
+        // Detect incoming "Guess Theme" buzz -> chime and gently pause audio if playing
+        const themeQueue = roomData.themeGuessEnabled && !roomData.themeSolvedBy ? getThemeQueue(roomData) : [];
+        const activeThemeGuesser = themeQueue[0] || null;
+        if (activeThemeGuesser) {
+          const themeKey = `${activeThemeGuesser.uid}_${activeThemeGuesser.themeBuzzAt}`;
+          if (state.lastHandledThemeBuzzKey !== themeKey) {
+            state.lastHandledThemeBuzzKey = themeKey;
+            playFx("buzz");
+            if (roomData.state === "PLAYING" && !buzzer) {
+              controlPause();
+              state.pausedForThemeBuzz = true;
+            }
+          }
+        } else {
+          state.lastHandledThemeBuzzKey = null;
         }
 
         renderHostStage();
@@ -3996,6 +4835,73 @@ const firebaseConfig = {
         monitorFrameEl.classList.toggle("is-blurred", shouldBlurHost);
         trackDisplayEl.classList.toggle("spoiler-blurred", shouldBlurHost);
         buzzedAnswerEl.classList.toggle("spoiler-blurred", shouldBlurHost);
+
+        // Render "Guess the Theme" controls, solved banner, and active theme guess callout
+        const themeEnabled = Boolean(room ? room.themeGuessEnabled : state.themeGuessEnabled);
+        const themePts = Number(room?.themePoints ?? state.themePoints) || 2;
+        const themeSolved = room?.themeSolvedBy || null;
+        const themeToggleEl = document.getElementById("host-theme-toggle");
+        const themePtsEl = document.getElementById("host-theme-points");
+        const themePtsWrap = document.getElementById("host-theme-points-wrap");
+        const btnResetTheme = document.getElementById("btn-reset-theme");
+        const themeSolvedEl = document.getElementById("host-theme-solved-banner");
+        const themeCalloutEl = document.getElementById("host-theme-callout");
+        const themeGuesserEl = document.getElementById("host-theme-guesser");
+        const themeHintEl = document.getElementById("host-theme-hint");
+        const btnThemeCorrect = document.getElementById("btn-judge-theme-correct");
+        const btnThemeWrong = document.getElementById("btn-judge-theme-wrong");
+
+        if (themeToggleEl) themeToggleEl.checked = themeEnabled;
+        if (themePtsEl && String(themePtsEl.value) !== String(themePts)) {
+          themePtsEl.value = String(themePts);
+        }
+        if (themePtsWrap) {
+          themePtsWrap.style.opacity = themeEnabled ? "1" : "0.55";
+        }
+        if (btnResetTheme) {
+          btnResetTheme.classList.toggle("hidden", !themeSolved);
+        }
+
+        if (themeSolvedEl) {
+          if (themeEnabled && themeSolved) {
+            themeSolvedEl.classList.remove("hidden");
+            themeSolvedEl.textContent = `Theme guessed by ${themeSolved.name} (+${formatScorePts(themeSolved.points)})!`;
+          } else {
+            themeSolvedEl.classList.add("hidden");
+            themeSolvedEl.textContent = "";
+          }
+        }
+
+        const themeQueue = themeEnabled && !themeSolved ? getThemeQueue(room) : [];
+        const activeThemeGuesser = themeQueue[0] || null;
+        if (themeCalloutEl) {
+          if (activeThemeGuesser) {
+            themeCalloutEl.classList.remove("hidden");
+            const extraWaiting = themeQueue.length > 1 ? ` (+${themeQueue.length - 1} waiting)` : "";
+            themeGuesserEl.textContent = `Theme Guess: ${activeThemeGuesser.name} wants to guess the theme!${extraWaiting}`;
+            const pl = getActivePlaylist();
+            const themeDetails = [pl?.description, pl?.theme].filter(Boolean).join(" · ");
+            const themeText = themeDetails
+              ? `Playlist theme notes: ${themeDetails}`
+              : `Playlist: ${pl?.name || "Current playlist"} — judge their theme guess out loud.`;
+            themeHintEl.textContent = themeText;
+            themeHintEl.classList.toggle("spoiler-blurred", Boolean(state.blurSpoilers));
+            btnThemeCorrect.textContent = `Correct Theme (+${formatScorePts(themePts)})`;
+            btnThemeWrong.textContent =
+              themeQueue.length > 1 ? `Wrong — Next: ${themeQueue[1].name}` : "Wrong Theme";
+          } else {
+            themeCalloutEl.classList.add("hidden");
+          }
+        }
+
+        const descInputEl = document.getElementById("playlist-description-input");
+        if (descInputEl) {
+          descInputEl.classList.toggle("spoiler-blurred", Boolean(state.blurSpoilers));
+        }
+        const themeInputEl = document.getElementById("playlist-theme-input");
+        if (themeInputEl) {
+          themeInputEl.classList.toggle("spoiler-blurred", Boolean(state.blurSpoilers));
+        }
 
         renderClaimedBanner(hostClaimedBanner, claimed, isRoundActive);
 
@@ -4383,8 +5289,12 @@ const firebaseConfig = {
         state.playlists.forEach((pl) => {
           const opt = document.createElement("option");
           opt.value = pl.id;
-          const tag = pl.isSaved ? " · Saved" : "";
-          opt.textContent = `${pl.name} (${pl.tracks.length} tracks${tag})`;
+          const tags = [];
+          if (pl.isSaved) tags.push("Saved");
+          if (pl.isPublic) tags.push("Public");
+          else if (pl.isCommunity) tags.push("Community");
+          const tagStr = tags.length ? ` · ${tags.join(" · ")}` : "";
+          opt.textContent = `${pl.name} (${pl.tracks.length} tracks${tagStr})`;
           if (pl.id === state.activePlaylistId) opt.selected = true;
           select.appendChild(opt);
         });
@@ -4394,12 +5304,21 @@ const firebaseConfig = {
       function updatePlaylistAccountButtons() {
         const saveBtn = document.getElementById("btn-save-playlist");
         const deleteBtn = document.getElementById("btn-delete-playlist");
+        const publicBtn = document.getElementById("btn-toggle-public");
         const pl = getActivePlaylist();
         const isSignedIn = Boolean(state.authUser);
 
         if (!saveBtn || !deleteBtn || !pl) return;
         saveBtn.classList.toggle("hidden", !isSignedIn || Boolean(pl.isSaved) || Boolean(pl.isBuiltIn));
         deleteBtn.classList.toggle("hidden", !isSignedIn || !pl.isSaved);
+
+        if (publicBtn) {
+          const canManagePublic =
+            !pl.isBuiltIn &&
+            (!pl.isCommunity || (Boolean(state.uid) && pl.ownerUid === state.uid));
+          publicBtn.classList.toggle("hidden", !canManagePublic);
+          publicBtn.textContent = pl.isPublic ? "Public · Unpublish" : "Make Public";
+        }
 
         const applyEditBtn = document.getElementById("btn-apply-edit-json");
         if (applyEditBtn) {
@@ -4587,6 +5506,128 @@ const firebaseConfig = {
         }
       }
 
+      const CREATOR_USERNAME_KEY = "moniker_creator_username_v1";
+
+      function loadSavedCreatorUsername() {
+        try {
+          return String(localStorage.getItem(CREATOR_USERNAME_KEY) || "").trim().slice(0, 48);
+        } catch {
+          return "";
+        }
+      }
+
+      function saveCreatorUsername(value) {
+        const clean = String(value || "").trim().slice(0, 48);
+        try {
+          if (clean) {
+            localStorage.setItem(CREATOR_USERNAME_KEY, clean);
+          } else {
+            localStorage.removeItem(CREATOR_USERNAME_KEY);
+          }
+        } catch {
+          // Ignore storage quota errors
+        }
+        return clean;
+      }
+
+      function syncCreatorUsernameInputs(value, sourceId = null) {
+        const ids = ["creator-username-input", "gemini-playlist-username", "custom-playlist-username"];
+        ids.forEach((id) => {
+          if (id === sourceId) return;
+          const el = document.getElementById(id);
+          if (el && el.value !== value) {
+            el.value = value;
+          }
+        });
+      }
+
+      function getCreatorDisplayName(overrideValue) {
+        if (typeof overrideValue === "string") {
+          return saveCreatorUsername(overrideValue);
+        }
+        const barInput = document.getElementById("creator-username-input");
+        if (barInput) {
+          return saveCreatorUsername(barInput.value);
+        }
+        return loadSavedCreatorUsername();
+      }
+
+      async function handleSaveCreatorUsername() {
+        const inputEl = document.getElementById("creator-username-input");
+        const btn = document.getElementById("btn-save-username");
+        if (!inputEl || !btn) return;
+
+        const cleanName = saveCreatorUsername(inputEl.value);
+        syncCreatorUsernameInputs(cleanName);
+
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          const uid = await dbApi.ensureAuth();
+          state.uid = uid;
+          const updatedCount = await dbApi.updateOwnedPublicPlaylistsCreatorName(uid, cleanName);
+
+          state.playlists.forEach((pl) => {
+            if (pl.ownerUid === uid || (pl.isPublic && !pl.isBuiltIn)) {
+              pl.creatorName = cleanName;
+            }
+          });
+          cachedCommunityPlaylists.forEach((pl) => {
+            if (pl.ownerUid === uid) {
+              pl.creatorName = cleanName;
+            }
+          });
+
+          if (updatedCount > 0) {
+            btn.textContent = `Updated ${updatedCount} public ${updatedCount === 1 ? "list" : "lists"}!`;
+          } else {
+            btn.textContent = cleanName ? "Saved!" : "Cleared!";
+          }
+          setTimeout(() => {
+            btn.textContent = "Save Name";
+          }, 2400);
+        } catch (err) {
+          btn.textContent = "Save Name";
+          showGlobalError(`Saved locally, but could not update existing public playlists: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function handleTogglePublicActivePlaylist() {
+        const pl = getActivePlaylist();
+        if (!pl || pl.isBuiltIn) return;
+        const btn = document.getElementById("btn-toggle-public");
+        btn.disabled = true;
+        btn.textContent = pl.isPublic ? "Unpublishing..." : "Publishing...";
+        try {
+          const uid = await dbApi.ensureAuth();
+          state.uid = uid;
+          if (pl.isPublic) {
+            await dbApi.unpublishPublicPlaylist(pl.id);
+            pl.isPublic = false;
+          } else {
+            const pubId = await dbApi.publishPublicPlaylist(uid, pl, getCreatorDisplayName());
+            pl.id = pubId;
+            pl.ownerUid = uid;
+            pl.isPublic = true;
+            state.activePlaylistId = pubId;
+          }
+          if (pl.isSaved && state.authUser && isFirebaseConfigured) {
+            await dbApi.saveUserPlaylist(state.authUser.uid, pl);
+          }
+          renderPlaylistDropdown();
+          renderAccountBar();
+        } catch (err) {
+          showGlobalError(
+            `Could not update public playlist status: ${err.message}. Make sure the "publicPlaylists" rule block from index.html is published in Firebase Realtime Database Rules.`
+          );
+        } finally {
+          btn.disabled = false;
+          updatePlaylistAccountButtons();
+        }
+      }
+
       async function handleDeleteActivePlaylist() {
         const pl = getActivePlaylist();
         if (!pl || !pl.isSaved || !state.authUser) return;
@@ -4595,6 +5636,9 @@ const firebaseConfig = {
         btn.textContent = "Deleting...";
         try {
           await dbApi.deleteUserPlaylist(state.authUser.uid, pl.id);
+          if (pl.isPublic) {
+            await dbApi.unpublishPublicPlaylist(pl.id).catch(() => {});
+          }
           state.playlists = state.playlists.filter((p) => p.id !== pl.id);
           state.activePlaylistId = state.playlists[0].id;
           state.selectedTrackId = state.playlists[0].tracks[0]?.id || null;
@@ -4612,20 +5656,84 @@ const firebaseConfig = {
 
       function serializePlaylistToJson(pl) {
         if (!pl) return "";
-        return JSON.stringify(
-          {
-            name: pl.name,
-            tracks: (pl.tracks || []).map((t, idx) => ({
-              id: t.id || String(idx + 1),
-              title: t.title,
-              artist: t.artist,
-              youtubeVideoId: t.youtubeVideoId,
-              startSeconds: Number(t.startSeconds) || 0,
-            })),
-          },
-          null,
-          2
-        );
+        const obj = { name: pl.name };
+        if (pl.description) obj.description = pl.description;
+        if (pl.theme) obj.theme = pl.theme;
+        obj.tracks = (pl.tracks || []).map((t, idx) => ({
+          id: t.id || String(idx + 1),
+          title: t.title,
+          artist: t.artist,
+          youtubeVideoId: t.youtubeVideoId,
+          startSeconds: Number(t.startSeconds) || 0,
+        }));
+        return JSON.stringify(obj, null, 2);
+      }
+
+      async function handleSavePlaylistDescription() {
+        const pl = getActivePlaylist();
+        const descInputEl = document.getElementById("playlist-description-input");
+        const themeInputEl = document.getElementById("playlist-theme-input");
+        const statusEl = document.getElementById("playlist-description-status");
+        const btn = document.getElementById("btn-save-description");
+        if (!pl || !descInputEl || !btn) return;
+
+        const cleanDesc = descInputEl.value.trim().slice(0, 500);
+        const cleanTheme = themeInputEl ? themeInputEl.value.trim().slice(0, 160) : pl.theme || "";
+        pl.description = cleanDesc;
+        pl.theme = cleanTheme;
+        descInputEl.value = cleanDesc;
+        if (themeInputEl) themeInputEl.value = cleanTheme;
+
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        if (statusEl) statusEl.textContent = "";
+
+        try {
+          let savedAccount = false;
+          let updatedPublic = false;
+
+          if (pl.isSaved && state.authUser && isFirebaseConfigured) {
+            await dbApi.saveUserPlaylist(state.authUser.uid, pl);
+            savedAccount = true;
+          }
+
+          if (pl.isPublic && (!pl.ownerUid || pl.ownerUid === state.uid)) {
+            const uid = await dbApi.ensureAuth();
+            state.uid = uid;
+            await dbApi.publishPublicPlaylist(uid, pl, getCreatorDisplayName());
+            updatedPublic = true;
+            cachedCommunityPlaylists.forEach((cp) => {
+              if (cp.id === pl.id) {
+                cp.description = cleanDesc;
+                cp.theme = cleanTheme;
+              }
+            });
+          }
+
+          if (!document.getElementById("edit-json-panel").classList.contains("hidden")) {
+            populateEditJsonPanel();
+          }
+          renderHostStage();
+
+          if (statusEl) {
+            statusEl.textContent =
+              savedAccount && updatedPublic
+                ? "Saved to account & public listing!"
+                : savedAccount
+                  ? "Saved to your account!"
+                  : updatedPublic
+                    ? "Updated public listing!"
+                    : "Saved for this session";
+            setTimeout(() => {
+              if (statusEl) statusEl.textContent = "";
+            }, 2600);
+          }
+        } catch (err) {
+          showGlobalError(`Saved locally, but could not sync playlist details: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save Details";
+        }
       }
 
       function populateEditJsonPanel() {
@@ -4638,7 +5746,9 @@ const firebaseConfig = {
           statusEl.textContent = pl?.isBuiltIn
             ? "Editing a built-in playlist creates an editable copy."
             : pl?.isSaved
-              ? "Changes will re-save to your Google account."
+              ? pl.isPublic
+                ? "Changes will re-save to your Google account and update the public listing."
+                : "Changes will re-save to your Google account."
               : "";
         }
         updatePlaylistAccountButtons();
@@ -4664,19 +5774,24 @@ const firebaseConfig = {
           const parsed = parsePlaylistJsonFromText(raw, "", pl.name);
           let targetPlaylist = pl;
 
-          if (pl.isBuiltIn) {
-            // Preserve the built-in template and create an editable copy
+          if (pl.isBuiltIn || (pl.isCommunity && pl.ownerUid !== state.uid)) {
+            // Preserve the built-in or another host's community playlist and create an editable copy
             const copyName = parsed.name === pl.name ? `${pl.name} (Edited)` : parsed.name;
             targetPlaylist = {
               id: `custom_${Date.now()}`,
               name: copyName,
+              theme: parsed.theme || pl.theme || "",
+              description: parsed.description || pl.description || "",
               tracks: parsed.tracks,
               isSaved: false,
+              isPublic: false,
             };
             state.playlists.push(targetPlaylist);
             state.activePlaylistId = targetPlaylist.id;
           } else {
             pl.name = parsed.name;
+            if (typeof parsed.theme === "string") pl.theme = parsed.theme;
+            if (typeof parsed.description === "string") pl.description = parsed.description;
             pl.tracks = parsed.tracks;
           }
 
@@ -4699,6 +5814,16 @@ const firebaseConfig = {
             }
           }
 
+          if (targetPlaylist.isPublic && (!targetPlaylist.ownerUid || targetPlaylist.ownerUid === state.uid)) {
+            try {
+              const uid = await dbApi.ensureAuth();
+              state.uid = uid;
+              await dbApi.publishPublicPlaylist(uid, targetPlaylist, getCreatorDisplayName());
+            } catch {
+              // Keep local/account changes even if public refresh fails
+            }
+          }
+
           renderPlaylistDropdown();
           renderTrackList();
           renderHostStage();
@@ -4706,7 +5831,9 @@ const firebaseConfig = {
           inputEl.value = serializePlaylistToJson(targetPlaylist);
 
           if (savedToCloud) {
-            statusEl.textContent = `Saved "${targetPlaylist.name}" (${targetPlaylist.tracks.length} tracks) to your Google account!`;
+            statusEl.textContent = targetPlaylist.isPublic
+              ? `Saved "${targetPlaylist.name}" (${targetPlaylist.tracks.length} tracks) and updated public listing!`
+              : `Saved "${targetPlaylist.name}" (${targetPlaylist.tracks.length} tracks) to your Google account!`;
           } else if (!state.authUser) {
             statusEl.textContent = `Updated "${targetPlaylist.name}" (${targetPlaylist.tracks.length} tracks). Sign in with Google to save permanently.`;
           }
@@ -4718,11 +5845,351 @@ const firebaseConfig = {
         }
       }
 
+      /* Community Public Playlists Modal */
+      let cachedCommunityPlaylists = [];
+      const expandedCommunityPreviewIds = new Set();
+
+      async function openCommunityModal() {
+        const modal = document.getElementById("community-modal");
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        document.getElementById("community-search-input").focus();
+        await refreshCommunityPlaylists();
+      }
+
+      function closeCommunityModal() {
+        document.getElementById("community-modal").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      let communityLoadWarning = "";
+
+      async function refreshCommunityPlaylists() {
+        const statusEl = document.getElementById("community-status");
+        const listEl = document.getElementById("community-list");
+        statusEl.textContent = "Loading community playlists...";
+        listEl.innerHTML = "";
+        communityLoadWarning = "";
+        try {
+          const remotePlaylists = await dbApi.loadPublicPlaylists();
+          const remoteIds = new Set(remotePlaylists.map((p) => p.id));
+          const curated = CURATED_COMMUNITY_PLAYLISTS.filter((p) => !remoteIds.has(p.id)).map((p) =>
+            structuredClone(p)
+          );
+          cachedCommunityPlaylists = [...remotePlaylists, ...curated];
+        } catch (err) {
+          cachedCommunityPlaylists = CURATED_COMMUNITY_PLAYLISTS.map((p) => structuredClone(p));
+          communityLoadWarning = `Could not fetch user-shared playlists (${err.message}). Make sure the "publicPlaylists" rule from index.html is published in Firebase Realtime Database Rules.`;
+        }
+        renderCommunityList();
+      }
+
+      async function loadCommunityPlaylistIntoSession(pubPl) {
+        const existing = state.playlists.find((p) => p.id === pubPl.id);
+        if (existing) {
+          state.activePlaylistId = existing.id;
+          state.selectedTrackId = existing.tracks[0]?.id || null;
+        } else {
+          const clone = {
+            id: pubPl.id,
+            name: pubPl.name,
+            theme: pubPl.theme || "",
+            description: pubPl.description || "",
+            tracks: structuredClone(pubPl.tracks),
+            isSaved: false,
+            isPublic: pubPl.ownerUid === state.uid,
+            isCommunity: true,
+            ownerUid: pubPl.ownerUid || "",
+            creatorName: pubPl.creatorName || "",
+          };
+          state.playlists.push(clone);
+          state.activePlaylistId = clone.id;
+          state.selectedTrackId = clone.tracks[0]?.id || null;
+        }
+        state.lastRevealedTrackId = null;
+        pingShareScreenFromHost();
+
+        const roomState = state.roomData?.state || "IDLE";
+        const themeResetPatch =
+          state.roomData?.themeSolvedBy || getThemeQueue(state.roomData).length > 0
+            ? { themeSolvedBy: null, ...buildClearThemeBuzzPatch(state.roomData) }
+            : {};
+        if (state.roomCode && (roomState === "PLAYING" || roomState === "BUZZED" || state.activeRoundTrack)) {
+          controlStop();
+          stopHostTimer();
+          state.activeRoundTrack = null;
+          state.pausedForThemeBuzz = false;
+          await dbApi
+            .updateRoom(state.roomCode, {
+              state: "IDLE",
+              activeBuzzer: null,
+              buzzQueue: null,
+              roundClaimed: null,
+              roundStartedAt: null,
+              lockedOutPlayers: null,
+              ...themeResetPatch,
+            })
+            .catch(() => {});
+        } else if (state.roomCode && Object.keys(themeResetPatch).length > 0) {
+          state.pausedForThemeBuzz = false;
+          await dbApi.updateRoom(state.roomCode, themeResetPatch).catch(() => {});
+        }
+
+        renderPlaylistDropdown();
+        renderTrackList();
+        renderHostStage();
+        closeCommunityModal();
+      }
+
+      function renderCommunityList() {
+        const statusEl = document.getElementById("community-status");
+        const listEl = document.getElementById("community-list");
+        const query = (document.getElementById("community-search-input")?.value || "").trim().toLowerCase();
+        const sortBy = document.getElementById("community-sort-select")?.value || "alpha";
+        listEl.innerHTML = "";
+
+        if (communityLoadWarning) {
+          const warnDiv = document.createElement("div");
+          warnDiv.className = "notice-bar error";
+          warnDiv.style.marginBottom = "0";
+          warnDiv.textContent = communityLoadWarning;
+          listEl.appendChild(warnDiv);
+        }
+
+        const results = [];
+        for (const pl of cachedCommunityPlaylists) {
+          if (!query) {
+            results.push({ pl, matchedTracks: [] });
+            continue;
+          }
+          const nameHit = (pl.name || "").toLowerCase().includes(query);
+          const themeHit = (pl.theme || "").toLowerCase().includes(query);
+          const descHit = (pl.description || "").toLowerCase().includes(query);
+          const creatorHit = (pl.creatorName || "").toLowerCase().includes(query);
+          const matchedTracks = (pl.tracks || []).filter(
+            (t) =>
+              (t.title || "").toLowerCase().includes(query) ||
+              (t.artist || "").toLowerCase().includes(query)
+          );
+          if (nameHit || themeHit || descHit || creatorHit || matchedTracks.length > 0) {
+            results.push({ pl, matchedTracks });
+          }
+        }
+
+        const compareAlpha = (a, b) =>
+          String(a.pl.name || "").localeCompare(String(b.pl.name || ""), undefined, {
+            numeric: true,
+            sensitivity: "base",
+          });
+
+        results.sort((a, b) => {
+          if (sortBy === "newest") {
+            const diff = (b.pl.updatedAt || 0) - (a.pl.updatedAt || 0);
+            return diff !== 0 ? diff : compareAlpha(a, b);
+          }
+          if (sortBy === "tracks") {
+            const diff = (b.pl.tracks?.length || 0) - (a.pl.tracks?.length || 0);
+            return diff !== 0 ? diff : compareAlpha(a, b);
+          }
+          return compareAlpha(a, b);
+        });
+
+        if (!cachedCommunityPlaylists.length) {
+          statusEl.textContent = "0 public playlists shared yet.";
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent =
+            'No community playlists have been shared yet. Create a playlist and check "Share publicly" (or click Make Public on any custom playlist) to be the first!';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        statusEl.textContent = query
+          ? `Showing ${results.length} of ${cachedCommunityPlaylists.length} community playlist${
+              cachedCommunityPlaylists.length === 1 ? "" : "s"
+            } matching "${query}"`
+          : `${cachedCommunityPlaylists.length} public community playlist${
+              cachedCommunityPlaylists.length === 1 ? "" : "s"
+            } available`;
+
+        if (!results.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = `No playlists matched "${query}". Try searching for another song title, artist, or theme.`;
+          listEl.appendChild(empty);
+          return;
+        }
+
+        results.forEach(({ pl, matchedTracks }) => {
+          const card = document.createElement("article");
+          card.className = "community-card";
+
+          const top = document.createElement("div");
+          top.className = "community-card-top";
+
+          const info = document.createElement("div");
+          const titleEl = document.createElement("h3");
+          titleEl.className = "community-card-title";
+          titleEl.textContent = pl.name;
+          info.appendChild(titleEl);
+
+          const metaEl = document.createElement("p");
+          metaEl.className = "community-card-meta";
+          const countLabel = `${pl.tracks.length} track${pl.tracks.length === 1 ? "" : "s"}`;
+          const creatorClean = String(pl.creatorName || "").trim();
+          const creatorLabel = creatorClean ? ` · By ${creatorClean}` : "";
+          const dateLabel = pl.updatedAt ? ` · ${new Date(pl.updatedAt).toLocaleDateString()}` : "";
+          metaEl.textContent = `${countLabel}${creatorLabel}${dateLabel}`;
+          info.appendChild(metaEl);
+
+          const actions = document.createElement("div");
+          actions.className = "community-card-actions";
+
+          const loadBtn = document.createElement("button");
+          loadBtn.type = "button";
+          loadBtn.className = "btn btn-primary btn-sm";
+          loadBtn.textContent = "Load into Game";
+          loadBtn.addEventListener("click", () => loadCommunityPlaylistIntoSession(pl));
+          actions.appendChild(loadBtn);
+
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "btn btn-secondary btn-sm";
+          const isExpanded = expandedCommunityPreviewIds.has(pl.id);
+          previewBtn.textContent = isExpanded ? "Hide Songs" : "Preview Songs";
+          previewBtn.addEventListener("click", () => {
+            if (expandedCommunityPreviewIds.has(pl.id)) {
+              expandedCommunityPreviewIds.delete(pl.id);
+            } else {
+              expandedCommunityPreviewIds.add(pl.id);
+            }
+            renderCommunityList();
+          });
+          actions.appendChild(previewBtn);
+
+          if (state.authUser && pl.ownerUid !== state.uid) {
+            const saveCopyBtn = document.createElement("button");
+            saveCopyBtn.type = "button";
+            saveCopyBtn.className = "btn btn-ghost btn-sm";
+            saveCopyBtn.textContent = "Save Copy";
+            saveCopyBtn.addEventListener("click", async () => {
+              saveCopyBtn.disabled = true;
+              saveCopyBtn.textContent = "Saving...";
+              try {
+                const copy = {
+                  id: `copy_${Date.now()}`,
+                  name: pl.name,
+                  theme: pl.theme || "",
+                  description: pl.description || "",
+                  tracks: structuredClone(pl.tracks),
+                  isSaved: true,
+                  isPublic: false,
+                };
+                const savedId = await dbApi.saveUserPlaylist(state.authUser.uid, copy);
+                copy.id = savedId;
+                state.playlists.push(copy);
+                renderPlaylistDropdown();
+                renderAccountBar();
+                saveCopyBtn.textContent = "Saved!";
+              } catch (err) {
+                saveCopyBtn.textContent = "Save Failed";
+                showGlobalError(`Could not save copy: ${err.message}`);
+              }
+            });
+            actions.appendChild(saveCopyBtn);
+          }
+
+          if (state.uid && pl.ownerUid === state.uid) {
+            const unpubBtn = document.createElement("button");
+            unpubBtn.type = "button";
+            unpubBtn.className = "btn btn-ghost btn-sm";
+            unpubBtn.textContent = "Unpublish";
+            unpubBtn.addEventListener("click", async () => {
+              unpubBtn.disabled = true;
+              unpubBtn.textContent = "Removing...";
+              try {
+                await dbApi.unpublishPublicPlaylist(pl.id);
+                const localPl = state.playlists.find((p) => p.id === pl.id);
+                if (localPl) {
+                  localPl.isPublic = false;
+                  if (localPl.isSaved && state.authUser) {
+                    await dbApi.saveUserPlaylist(state.authUser.uid, localPl).catch(() => {});
+                  }
+                }
+                cachedCommunityPlaylists = cachedCommunityPlaylists.filter((p) => p.id !== pl.id);
+                renderPlaylistDropdown();
+                renderCommunityList();
+              } catch (err) {
+                unpubBtn.disabled = false;
+                unpubBtn.textContent = "Unpublish";
+                showGlobalError(`Could not unpublish playlist: ${err.message}`);
+              }
+            });
+            actions.appendChild(unpubBtn);
+          }
+
+          top.appendChild(info);
+          top.appendChild(actions);
+          card.appendChild(top);
+
+          if (pl.description) {
+            const descEl = document.createElement("p");
+            descEl.className = "community-card-desc";
+            descEl.textContent = pl.description;
+            card.appendChild(descEl);
+          }
+
+          if (pl.theme) {
+            const themeEl = document.createElement("p");
+            themeEl.className = "community-card-theme";
+            themeEl.textContent = `Theme: ${pl.theme}`;
+            card.appendChild(themeEl);
+          }
+
+          if (matchedTracks.length > 0) {
+            const matchEl = document.createElement("div");
+            matchEl.className = "community-card-matches";
+            const previewStr = matchedTracks
+              .slice(0, 4)
+              .map((t) => `${t.title} — ${t.artist}`)
+              .join(" · ");
+            const extra = matchedTracks.length > 4 ? ` (+${matchedTracks.length - 4} more)` : "";
+            matchEl.textContent = `Matching songs: ${previewStr}${extra}`;
+            card.appendChild(matchEl);
+          }
+
+          if (isExpanded) {
+            const ol = document.createElement("ol");
+            ol.className = "community-preview-list";
+            pl.tracks.forEach((t) => {
+              const li = document.createElement("li");
+              const strong = document.createElement("strong");
+              strong.textContent = t.title;
+              li.appendChild(strong);
+              li.appendChild(document.createTextNode(` — ${t.artist}`));
+              ol.appendChild(li);
+            });
+            card.appendChild(ol);
+          }
+
+          listEl.appendChild(card);
+        });
+      }
+
       function renderTrackList() {
         const pl = getActivePlaylist();
         const listEl = document.getElementById("host-track-list");
         const progressEl = document.getElementById("playlist-progress");
+        const descInputEl = document.getElementById("playlist-description-input");
+        const themeInputEl = document.getElementById("playlist-theme-input");
         listEl.innerHTML = "";
+
+        if (descInputEl && document.activeElement !== descInputEl) {
+          descInputEl.value = pl?.description || "";
+        }
+        if (themeInputEl && document.activeElement !== themeInputEl) {
+          themeInputEl.value = pl?.theme || "";
+        }
 
         if (!pl || !pl.tracks.length) {
           progressEl.textContent = "0 tracks";
@@ -4928,6 +6395,9 @@ const firebaseConfig = {
         const parsed = JSON.parse(cleaned);
         const arr = Array.isArray(parsed) ? parsed : Array.isArray(parsed.tracks) ? parsed.tracks : [];
         const playlistName = (customName || (parsed && parsed.name ? String(parsed.name) : "") || fallbackName).trim();
+        const theme = parsed && typeof parsed.theme === "string" ? parsed.theme.trim().slice(0, 160) : "";
+        const description =
+          parsed && typeof parsed.description === "string" ? parsed.description.trim().slice(0, 500) : "";
 
         const tracks = arr
           .map((item, idx) => {
@@ -4946,7 +6416,7 @@ const firebaseConfig = {
         if (!tracks.length) {
           throw new Error("JSON parsed, but no valid tracks with YouTube video IDs were found.");
         }
-        return { name: playlistName, tracks };
+        return { name: playlistName, theme, description, tracks };
       }
 
       function buildGeminiPlaylistPrompt(theme, trackCount) {
@@ -4958,6 +6428,8 @@ const firebaseConfig = {
           "Return ONLY a valid JSON object (no extra commentary) in this exact format:",
           "{",
           '  "name": "Short Catchy Playlist Title",',
+          '  "description": "Brief explanation of the playlist theme or hidden connection for the Quizmaster.",',
+          '  "theme": "3 to 5 short comma-separated search tags",',
           '  "tracks": [',
           "    {",
           '      "id": "1",',
@@ -4970,6 +6442,8 @@ const firebaseConfig = {
           "}",
           "",
           "Rules:",
+          "- Include a clear, concise \"description\" explaining the theme or hidden connection so the Quizmaster understands it even if the title is playful or cryptic.",
+          "- Include a short comma-separated \"theme\" tag list (3-5 keywords) for searching—do not repeat the user's raw prompt.",
           "- Use real, verified YouTube video IDs (official music videos or official audio tracks that allow embedding). Do not invent or guess video IDs.",
           "- Always set startSeconds to 0 so every song starts from the beginning.",
           `- Include ${count} distinct songs by different artists whenever possible.`,
@@ -4992,19 +6466,37 @@ const firebaseConfig = {
         statusEl.textContent = "Importing tracks...";
 
         try {
-          const fallbackName = themeEl.value.trim() || `Gemini Playlist ${state.playlists.length - 1}`;
-          const { name, tracks } = parsePlaylistJsonFromText(raw, "", fallbackName);
+          const themeText = themeEl.value.trim();
+          const fallbackName = themeText ? themeText.slice(0, 60) : `Gemini Playlist ${state.playlists.length - 1}`;
+          const { name, theme, description, tracks } = parsePlaylistJsonFromText(raw, "", fallbackName);
 
+          const shouldPublic = Boolean(document.getElementById("gemini-playlist-public")?.checked);
           const newPlaylist = {
             id: `gemini_${Date.now()}`,
             name,
+            theme: theme || "",
+            description: description || "",
             tracks,
             isSaved: false,
+            isPublic: false,
           };
 
           const shouldSave = Boolean(
             state.authUser && document.getElementById("gemini-playlist-save")?.checked
           );
+
+          if (shouldPublic) {
+            statusEl.textContent = "Publishing to Community Playlists...";
+            const uid = await dbApi.ensureAuth();
+            state.uid = uid;
+            const userInputVal = document.getElementById("gemini-playlist-username")?.value ?? "";
+            const creatorName = getCreatorDisplayName(userInputVal);
+            syncCreatorUsernameInputs(creatorName);
+            const pubId = await dbApi.publishPublicPlaylist(uid, newPlaylist, creatorName);
+            newPlaylist.id = pubId;
+            newPlaylist.ownerUid = uid;
+            newPlaylist.isPublic = true;
+          }
 
           if (shouldSave) {
             statusEl.textContent = "Saving to your Google account...";
@@ -5024,6 +6516,8 @@ const firebaseConfig = {
 
           inputEl.value = "";
           themeEl.value = "";
+          const pubCheck = document.getElementById("gemini-playlist-public");
+          if (pubCheck) pubCheck.checked = false;
           statusEl.textContent = "";
           document.getElementById("gemini-copy-status").textContent = "";
           document.getElementById("gemini-helper-panel").classList.add("hidden");
@@ -5037,11 +6531,15 @@ const firebaseConfig = {
       async function handleLoadCustomPlaylist() {
         const inputEl = document.getElementById("custom-playlist-input");
         const nameEl = document.getElementById("custom-playlist-name");
+        const themeEl = document.getElementById("custom-playlist-theme");
+        const descEl = document.getElementById("custom-playlist-description");
         const statusEl = document.getElementById("custom-loader-status");
         const loadBtn = document.getElementById("btn-load-custom");
 
         const raw = inputEl.value.trim();
         const customName = nameEl.value.trim();
+        const customTheme = themeEl ? themeEl.value.trim() : "";
+        const customDesc = descEl ? descEl.value.trim().slice(0, 500) : "";
         if (!raw) {
           statusEl.textContent = "Paste a YouTube playlist URL/ID or JSON track array.";
           return;
@@ -5053,11 +6551,15 @@ const firebaseConfig = {
         try {
           let tracks = [];
           let playlistName = customName || `Custom Playlist ${state.playlists.length - 1}`;
+          let resolvedTheme = customTheme;
+          let resolvedDesc = customDesc;
 
           if (raw.startsWith("[") || raw.startsWith("{") || raw.includes("```")) {
             const parsed = parsePlaylistJsonFromText(raw, customName, playlistName);
             playlistName = parsed.name;
             tracks = parsed.tracks;
+            if (!resolvedTheme && parsed.theme) resolvedTheme = parsed.theme;
+            if (!resolvedDesc && parsed.description) resolvedDesc = parsed.description;
           } else {
             const playlistId = extractYouTubePlaylistId(raw);
             if (!playlistId) {
@@ -5071,16 +6573,33 @@ const firebaseConfig = {
             tracks = await Promise.all(slice.map((vid, idx) => fetchYouTubeTrackMeta(vid, idx)));
           }
 
+          const shouldPublic = Boolean(document.getElementById("custom-playlist-public")?.checked);
           const newPlaylist = {
             id: `custom_${Date.now()}`,
             name: playlistName,
+            theme: resolvedTheme,
+            description: resolvedDesc,
             tracks,
             isSaved: false,
+            isPublic: false,
           };
 
           const shouldSave = Boolean(
             state.authUser && document.getElementById("custom-playlist-save")?.checked
           );
+
+          if (shouldPublic) {
+            statusEl.textContent = "Publishing to Community Playlists...";
+            const uid = await dbApi.ensureAuth();
+            state.uid = uid;
+            const userInputVal = document.getElementById("custom-playlist-username")?.value ?? "";
+            const creatorName = getCreatorDisplayName(userInputVal);
+            syncCreatorUsernameInputs(creatorName);
+            const pubId = await dbApi.publishPublicPlaylist(uid, newPlaylist, creatorName);
+            newPlaylist.id = pubId;
+            newPlaylist.ownerUid = uid;
+            newPlaylist.isPublic = true;
+          }
 
           if (shouldSave) {
             statusEl.textContent = "Saving to your Google account...";
@@ -5100,6 +6619,10 @@ const firebaseConfig = {
 
           inputEl.value = "";
           nameEl.value = "";
+          if (themeEl) themeEl.value = "";
+          if (descEl) descEl.value = "";
+          const pubCheck = document.getElementById("custom-playlist-public");
+          if (pubCheck) pubCheck.checked = false;
           statusEl.textContent = "";
           document.getElementById("custom-playlist-panel").classList.add("hidden");
         } catch (err) {
@@ -5241,6 +6764,29 @@ const firebaseConfig = {
           showGlobalError(`Buzz failed: ${err.message}`);
         } finally {
           state.buzzingInFlight = false;
+        }
+      }
+
+      async function handlePlayerThemeGuess() {
+        if (state.themeGuessInFlight || !state.joinedRoomCode || !state.roomData) return;
+        const room = state.roomData;
+        if (!room.themeGuessEnabled || room.themeSolvedBy) return;
+        const myPlayer = room.players?.[state.uid];
+        if (!myPlayer || myPlayer.themeBuzzAt) return;
+
+        state.themeGuessInFlight = true;
+        try {
+          const ok = await dbApi.submitThemeGuess(state.joinedRoomCode, state.uid);
+          if (ok) {
+            if (typeof navigator.vibrate === "function") {
+              navigator.vibrate([120, 60, 120]);
+            }
+            playFx("buzz");
+          }
+        } catch (err) {
+          showGlobalError(`Could not submit theme guess: ${err.message}`);
+        } finally {
+          state.themeGuessInFlight = false;
         }
       }
 
@@ -5408,6 +6954,54 @@ const firebaseConfig = {
           liveQueueCard.classList.add("hidden");
         }
 
+        // Separate "Guess Theme" Button (only visible when Quizmaster enables Guess the Theme)
+        const themeBtn = document.getElementById("btn-guess-theme");
+        const themeLabel = document.getElementById("theme-guess-label");
+        const themeSub = document.getElementById("theme-guess-sub");
+        if (themeBtn) {
+          if (!room.themeGuessEnabled) {
+            themeBtn.classList.add("hidden");
+          } else {
+            themeBtn.classList.remove("hidden", "is-mine", "is-queued", "is-solved");
+            const themePts = Number(room.themePoints) || 2;
+            const ptsStr = formatScorePts(themePts);
+            const solved = room.themeSolvedBy || null;
+            const themeQueue = getThemeQueue(room);
+            const activeTheme = themeQueue[0] || null;
+            const myThemeIdx = themeQueue.findIndex((e) => e.uid === state.uid);
+
+            if (solved) {
+              themeBtn.classList.add("is-solved");
+              themeBtn.disabled = true;
+              themeLabel.textContent =
+                solved.uid === state.uid
+                  ? `You guessed the theme! (+${formatScorePts(solved.points)})`
+                  : `Theme guessed by ${solved.name} (+${formatScorePts(solved.points)})`;
+              themeSub.textContent = "Wait for the Quizmaster to start a new themed playlist.";
+            } else if (myThemeIdx === 0) {
+              themeBtn.classList.add("is-mine");
+              themeBtn.disabled = true;
+              themeLabel.textContent = `YOU'RE GUESSING THE THEME! (+${ptsStr})`;
+              themeSub.textContent = "Tell the Quizmaster the playlist theme out loud!";
+            } else if (myThemeIdx > 0) {
+              themeBtn.classList.add("is-queued");
+              themeBtn.disabled = true;
+              themeLabel.textContent = `Theme Guess Queued (#${myThemeIdx + 1})`;
+              themeSub.textContent = activeTheme
+                ? `${activeTheme.name} is guessing first — you're next if they miss!`
+                : "Stand by to guess the theme.";
+            } else if (activeTheme) {
+              themeBtn.disabled = false;
+              themeLabel.textContent = `Guess Theme (+${ptsStr}) — Join Queue #${themeQueue.length + 1}`;
+              themeSub.textContent = `${activeTheme.name} is guessing the theme — tap to get in line!`;
+            } else {
+              themeBtn.disabled = false;
+              themeLabel.textContent = `Guess Theme (+${ptsStr})`;
+              themeSub.textContent = "Tap anytime if you know the hidden theme connecting these songs!";
+            }
+          }
+        }
+
         renderLeaderboard(document.getElementById("player-leaderboard"), room, false);
       }
 
@@ -5524,7 +7118,7 @@ const firebaseConfig = {
       async function initDisplayView(roomParam) {
         const connectCard = document.getElementById("display-connect-card");
         const arena = document.getElementById("display-arena");
-        document.getElementById("display-site-host").textContent = window.location.host || "moniker-that-song";
+        document.getElementById("display-site-host").textContent = "monikerthatsong.app";
 
         const code = roomParam || state.displayRoomCode;
         if (!code || code.length !== 4) {
@@ -5596,6 +7190,7 @@ const firebaseConfig = {
         const buzzTitle = document.getElementById("display-buzz-queue-title");
         const buzzList = document.getElementById("display-buzz-queue");
         const displayClaimedBanner = document.getElementById("display-claimed-banner");
+        const displayThemeBanner = document.getElementById("display-theme-banner");
 
         stage.classList.remove("state-playing", "state-buzzed", "state-revealed");
         eq.classList.add("hidden");
@@ -5609,6 +7204,41 @@ const firebaseConfig = {
         const isLive = Boolean((buzzer && buzzer.uid) || room.state === "PLAYING");
 
         renderClaimedBanner(displayClaimedBanner, claimed, isLive);
+
+        if (displayThemeBanner) {
+          displayThemeBanner.classList.remove("is-solved", "is-active");
+          if (!room.themeGuessEnabled) {
+            displayThemeBanner.classList.add("hidden");
+            displayThemeBanner.textContent = "";
+            state.displayLastThemeBuzzKey = null;
+          } else {
+            const themePts = Number(room.themePoints) || 2;
+            const solved = room.themeSolvedBy || null;
+            const themeQueue = !solved ? getThemeQueue(room) : [];
+            const activeTheme = themeQueue[0] || null;
+            displayThemeBanner.classList.remove("hidden");
+            if (solved) {
+              state.displayLastThemeBuzzKey = null;
+              displayThemeBanner.classList.add("is-solved");
+              displayThemeBanner.textContent = `Theme Guessed by ${solved.name} (+${formatScorePts(solved.points)})!`;
+            } else if (activeTheme) {
+              const tKey = `${activeTheme.uid}_${activeTheme.themeBuzzAt}`;
+              if (state.displayLastThemeBuzzKey !== tKey) {
+                state.displayLastThemeBuzzKey = tKey;
+                if (state.displayAudioEnabledOnThisTab) {
+                  if (room.state === "PLAYING" && !buzzer) displayPause();
+                  playFx("buzz");
+                }
+              }
+              displayThemeBanner.classList.add("is-active");
+              const extra = themeQueue.length > 1 ? ` (+${themeQueue.length - 1} in queue)` : "";
+              displayThemeBanner.textContent = `Theme Guess: ${activeTheme.name} wants to guess the theme! (+${formatScorePts(themePts)})${extra}`;
+            } else {
+              state.displayLastThemeBuzzKey = null;
+              displayThemeBanner.textContent = `Bonus Challenge Active: Guess the Theme (+${formatScorePts(themePts)})`;
+            }
+          }
+        }
 
         if (buzzer && buzzer.uid) {
           const key = `${room.roundId}_${buzzer.uid}`;
@@ -5851,6 +7481,34 @@ const firebaseConfig = {
         document.getElementById("btn-judge-wrong").addEventListener("click", hostJudgeWrong);
         document.getElementById("btn-judge-skip").addEventListener("click", hostSkipReveal);
 
+        // Guess the Theme controls
+        document.getElementById("host-theme-toggle").addEventListener("change", handleHostThemeToggle);
+        document.getElementById("host-theme-points").addEventListener("change", handleHostThemePointsChange);
+        document.getElementById("btn-judge-theme-correct").addEventListener("click", hostJudgeThemeCorrect);
+        document.getElementById("btn-judge-theme-wrong").addEventListener("click", hostJudgeThemeWrong);
+        document.getElementById("btn-reset-theme").addEventListener("click", () => hostResetTheme(false));
+
+        // Optional Public Playlist Username inputs (synced & saved locally; blank by default)
+        const initialUsername = loadSavedCreatorUsername();
+        syncCreatorUsernameInputs(initialUsername);
+        ["creator-username-input", "gemini-playlist-username", "custom-playlist-username"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("input", (e) => {
+            const val = e.target.value.slice(0, 48);
+            saveCreatorUsername(val);
+            syncCreatorUsernameInputs(val, id);
+          });
+        });
+        document.getElementById("btn-save-username").addEventListener("click", handleSaveCreatorUsername);
+        document.getElementById("creator-username-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleSaveCreatorUsername();
+          }
+        });
+        document.getElementById("btn-save-description").addEventListener("click", handleSavePlaylistDescription);
+
         document.getElementById("btn-pause-resume").addEventListener("click", () => {
           if (state.displayAudioActive) {
             if (state.displayYtIsPaused) {
@@ -5882,7 +7540,24 @@ const firebaseConfig = {
         document.getElementById("btn-google-signin").addEventListener("click", handleGoogleSignIn);
         document.getElementById("btn-google-signout").addEventListener("click", handleGoogleSignOut);
         document.getElementById("btn-save-playlist").addEventListener("click", handleSaveActivePlaylist);
+        document.getElementById("btn-toggle-public").addEventListener("click", handleTogglePublicActivePlaylist);
         document.getElementById("btn-delete-playlist").addEventListener("click", handleDeleteActivePlaylist);
+
+        const communityModal = document.getElementById("community-modal");
+        document.getElementById("btn-open-community").addEventListener("click", openCommunityModal);
+        document.getElementById("btn-close-community-top").addEventListener("click", closeCommunityModal);
+        document.getElementById("btn-close-community-bottom").addEventListener("click", closeCommunityModal);
+        document.getElementById("btn-refresh-community").addEventListener("click", refreshCommunityPlaylists);
+        document.getElementById("community-search-input").addEventListener("input", renderCommunityList);
+        document.getElementById("community-sort-select").addEventListener("change", renderCommunityList);
+        communityModal.addEventListener("click", (e) => {
+          if (e.target === communityModal) closeCommunityModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !communityModal.classList.contains("hidden")) {
+            closeCommunityModal();
+          }
+        });
 
         document.getElementById("playlist-select").addEventListener("change", async (e) => {
           state.activePlaylistId = e.target.value;
@@ -5893,10 +7568,15 @@ const firebaseConfig = {
 
           // If switching playlists mid-round, stop playback cleanly and return the room to IDLE
           const roomState = state.roomData?.state || "IDLE";
+          const themeResetPatch =
+            state.roomData?.themeSolvedBy || getThemeQueue(state.roomData).length > 0
+              ? { themeSolvedBy: null, ...buildClearThemeBuzzPatch(state.roomData) }
+              : {};
           if (state.roomCode && (roomState === "PLAYING" || roomState === "BUZZED" || state.activeRoundTrack)) {
             controlStop();
             stopHostTimer();
             state.activeRoundTrack = null;
+            state.pausedForThemeBuzz = false;
             await dbApi
               .updateRoom(state.roomCode, {
                 state: "IDLE",
@@ -5905,8 +7585,12 @@ const firebaseConfig = {
                 roundClaimed: null,
                 roundStartedAt: null,
                 lockedOutPlayers: null,
+                ...themeResetPatch,
               })
               .catch(() => {});
+          } else if (state.roomCode && Object.keys(themeResetPatch).length > 0) {
+            state.pausedForThemeBuzz = false;
+            await dbApi.updateRoom(state.roomCode, themeResetPatch).catch(() => {});
           }
 
           updatePlaylistAccountButtons();
@@ -6066,6 +7750,7 @@ const firebaseConfig = {
         });
         document.getElementById("player-join-form").addEventListener("submit", handleJoinRoom);
         document.getElementById("giant-buzzer").addEventListener("click", handlePlayerBuzz);
+        document.getElementById("btn-guess-theme").addEventListener("click", handlePlayerThemeGuess);
 
         // Spacebar shortcut for players on desktop
         window.addEventListener("keydown", (e) => {
@@ -6143,6 +7828,12 @@ const firebaseConfig = {
               ".read": "auth != null && auth.uid === $uid",
               ".write": "auth != null && auth.uid === $uid"
             }
+          }
+        },
+        "publicPlaylists": {
+          ".read": "auth != null",
+          "$playlistId": {
+            ".write": "auth != null && (!data.exists() ? newData.child('ownerUid').val() === auth.uid : data.child('ownerUid').val() === auth.uid) && (!newData.exists() || (newData.child('ownerUid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 120 && newData.child('tracks').exists()))"
           }
         }
       }
