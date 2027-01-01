@@ -6,7 +6,7 @@ Play live in person on a TV/projector or remotely over Zoom, Google Meet, or Dis
 
 ## Features
 
-- **Quizmaster Console (`#/host`)**: Cue tracks, play/pause/restart audio, judge answers, manage scores, and optionally enable **Blur Spoilers** for single-screen play.
+- **DJ Console (`#/host`)**: Cue tracks, play/pause/restart audio, judge answers, manage scores, and optionally enable **Blur Spoilers** for single-screen play.
 - **Spoiler-Free Share Screen (`#/display`)**: Open a dedicated second tab for screen-sharing or TV casting featuring a large 16:9 YouTube player (blurred until reveal), room code, live buzz order, and scoreboard.
 - **Phone & Computer Buzzer (`#/play`)**: Players join with a 4-letter room code and tap the giant buzzer the instant they recognize the song.
 - **Queued Buzzing & Reaction Times**: The first buzz immediately pauses the music and records their reaction time, while other players can still buzz in to queue up behind them with exact millisecond split times (e.g. `+0.18s`). Marking a player wrong automatically passes the turn to the next person in queue—or resumes the song if nobody else is queued.
@@ -27,7 +27,7 @@ To run your own instance backed by your own Firebase project:
 
 1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
 2. Enable **Authentication** → **Sign-in method**:
-   - Enable **Anonymous** (required for players and quizmasters).
+   - Enable **Anonymous** (required for players and DJs).
    - Optionally enable **Google** (for saving custom playlists).
 3. Create a **Realtime Database** (note its database URL).
 4. Replace the `firebaseConfig` object in `index.html` with your own web app credentials.

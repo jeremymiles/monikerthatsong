@@ -6,12 +6,12 @@
     <title>Moniker That Song</title>
     <meta
       name="description"
-      content="Real-time multiplayer guess-the-song party game where a Quizmaster plays YouTube playlists and players buzz in from their phones."
+      content="Real-time multiplayer guess-the-song party game where a DJ plays YouTube playlists and players buzz in from their phones."
     />
     <meta property="og:title" content="Moniker That Song" />
     <meta
       property="og:description"
-      content="Real-time multiplayer guess-the-song party game where a Quizmaster plays YouTube playlists and players buzz in from their phones."
+      content="Real-time multiplayer guess-the-song party game where a DJ plays YouTube playlists and players buzz in from their phones."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -644,7 +644,7 @@
         color: var(--text-secondary);
       }
 
-      /* ==================== QUIZMASTER VIEW (/host) ==================== */
+      /* ==================== DJ VIEW (/host) ==================== */
       .host-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 360px;
@@ -2080,7 +2080,7 @@
         </a>
         <nav class="topbar-nav" aria-label="Primary navigation">
           <a href="#/" class="nav-link" data-nav="landing">Home</a>
-          <a href="#/host" class="nav-link" data-nav="host">Quizmaster</a>
+          <a href="#/host" class="nav-link" data-nav="host">DJ</a>
           <a href="#/play" class="nav-link" data-nav="play">Join Game</a>
           <button type="button" class="nav-link" id="btn-open-guide-nav" style="background: none; border: 0; cursor: pointer">
             How to Play
@@ -2098,7 +2098,7 @@
         <div>
           <strong>Local Multi-Tab Sync Active</strong> — Paste your Firebase credentials into
           <span class="mono">firebaseConfig</span> inside <span class="mono">index.html</span> to play across phones.
-          Open a second tab on this browser to test Quizmaster and Player together right now.
+          Open a second tab on this browser to test DJ and Player together right now.
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="dismiss-local-banner">Dismiss</button>
       </div>
@@ -2114,7 +2114,7 @@
         <div class="landing-hero">
           <h1 class="hero-title" id="landing-heading">Drop the needle. Beat the buzz.</h1>
           <p class="hero-sub">
-            A live guess-the-song party game for living rooms, pub tables, and video calls. The Quizmaster cues tracks
+            A live guess-the-song party game for living rooms, pub tables, and video calls. The DJ cues tracks
             from YouTube playlists while players race to buzz in from their phone or computer.
           </p>
         </div>
@@ -2122,8 +2122,8 @@
         <div class="role-grid">
           <article class="role-card">
             <div>
-              <div class="role-card-kicker">Host Console</div>
-              <h2>Create Game (Quizmaster)</h2>
+              <div class="role-card-kicker">DJ Console</div>
+              <h2>Create Game (DJ)</h2>
               <p>
                 Generate a 4-letter room code, pick a built-in or custom YouTube playlist, and optionally open the
                 <strong>Share Screen</strong> to play over Google Meet, Zoom, Discord, or a TV—it plays the audio and
@@ -2131,7 +2131,7 @@
               </p>
             </div>
             <div class="role-actions">
-              <button type="button" class="btn btn-primary" id="btn-start-host">Create Game (Quizmaster)</button>
+              <button type="button" class="btn btn-primary" id="btn-start-host">Create Game (DJ)</button>
             </div>
           </article>
 
@@ -2154,7 +2154,7 @@
           <div class="step-item">
             <h3>01. Open a Room</h3>
             <p>
-              The Quizmaster creates a room and loads a built-in playlist, any public YouTube playlist, or a custom
+              The DJ creates a room and loads a built-in playlist, any public YouTube playlist, or a custom
               Gemini-generated list.
             </p>
           </div>
@@ -2201,8 +2201,8 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: QUIZMASTER (/host) ==================== -->
-      <section id="view-host" class="hidden" aria-label="Quizmaster Console">
+      <!-- ==================== VIEW 2: DJ (/host) ==================== -->
+      <section id="view-host" class="hidden" aria-label="DJ Console">
         <div class="host-layout">
           <div class="host-main">
             <!-- Room Header -->
@@ -2311,10 +2311,10 @@
                 </div>
               </div>
 
-              <!-- Selected Track Preview (Quizmaster only) -->
+              <!-- Selected Track Preview (DJ only) -->
               <div id="host-track-display">
                 <h2 class="stage-track-title" id="host-selected-title">Select a song below</h2>
-                <p class="stage-track-artist" id="host-selected-artist">Quizmaster-only cue view</p>
+                <p class="stage-track-artist" id="host-selected-artist">DJ-only cue view</p>
               </div>
 
               <!-- Primary Playback Controls (Idle / Playing) -->
@@ -2547,7 +2547,7 @@
                 </div>
                 <div class="field">
                   <label for="custom-playlist-description" class="field-label"
-                    >Description (optional — explains the theme or notes for the Quizmaster)</label
+                    >Description (optional — explains the theme or notes for the DJ)</label
                   >
                   <textarea
                     id="custom-playlist-description"
@@ -2593,11 +2593,11 @@
                 </div>
               </div>
 
-              <!-- Playlist Description & Theme/Tags Editor (Quizmaster-only) -->
+              <!-- Playlist Description & Theme/Tags Editor (DJ-only) -->
               <div class="playlist-description-box" id="playlist-description-box">
                 <div class="playlist-description-header">
                   <label for="playlist-description-input" class="field-label" style="margin: 0">
-                    Playlist Description (optional — Quizmaster notes / hidden theme)
+                    Playlist Description (optional — DJ notes / hidden theme)
                   </label>
                   <div style="display: flex; align-items: center; gap: 10px">
                     <span id="playlist-description-status" class="meta-line"></span>
@@ -2609,7 +2609,7 @@
                 <textarea
                   id="playlist-description-input"
                   class="textarea description-textarea"
-                  placeholder="Optional description or explanation of this playlist's theme for the Quizmaster..."
+                  placeholder="Optional description or explanation of this playlist's theme for the DJ..."
                   maxlength="500"
                 ></textarea>
                 <div class="field" style="margin: 0">
@@ -2739,11 +2739,11 @@
               disabled
               aria-live="assertive"
             >
-              <span class="buzzer-label" id="buzzer-label">Waiting for Quizmaster to start a song...</span>
+              <span class="buzzer-label" id="buzzer-label">Waiting for the DJ to start a song...</span>
               <span class="buzzer-sub" id="buzzer-sub">Keep your thumb ready when the music drops.</span>
             </button>
 
-            <!-- Separate "Guess Theme" Button (shown only when Quizmaster toggles Guess the Theme on) -->
+            <!-- Separate "Guess Theme" Button (shown only when the DJ toggles Guess the Theme on) -->
             <button
               type="button"
               id="btn-guess-theme"
@@ -2899,28 +2899,28 @@
             <h3>1. Setting Up the Share Screen (Zoom, Google Meet, Discord, or TV)</h3>
             <ol class="guide-steps">
               <li>
-                Click <strong>Create Game (Quizmaster)</strong> to open your private control console and generate a
+                Click <strong>Create Game (DJ)</strong> to open your private control console and generate a
                 4-letter <strong>Room Code</strong>.
               </li>
               <li>
-                Click <strong>Open Share Screen</strong> near the top of your Quizmaster console. This opens a second
+                Click <strong>Open Share Screen</strong> near the top of your DJ console. This opens a second
                 spoiler-free browser tab showing the Room Code, live scoreboard, buzz order, and a large widescreen
                 YouTube video that stays <strong>blurred until you reveal the song</strong>.
               </li>
               <li>
-                On the Share Screen tab, click <strong>Enable Audio on Share Screen</strong> once. Your Quizmaster
+                On the Share Screen tab, click <strong>Enable Audio on Share Screen</strong> once. Your DJ
                 control tab automatically goes silent and hands off playback to the Share Screen so there is never any
                 double audio.
               </li>
               <li>
                 In <strong>Google Meet, Zoom, or Discord</strong>, choose to share <strong>only the Share Screen tab</strong>
-                and turn on <strong>"Share tab audio"</strong> (or "Share sound"). Keep your Quizmaster console on a
+                and turn on <strong>"Share tab audio"</strong> (or "Share sound"). Keep your DJ console on a
                 second screen or in another window so you can cue tracks and see the answers privately.
               </li>
             </ol>
             <p class="guide-tip">
               <strong>Only have one screen?</strong> You can skip the Share Screen tab and click
-              <strong>Blur Spoilers: On</strong> on the Quizmaster console—the video and track title stay blurred until
+              <strong>Blur Spoilers: On</strong> on the DJ console—the video and track title stay blurred until
               you hover over them or click Reveal.
             </p>
           </section>
@@ -2930,11 +2930,11 @@
             <ol class="guide-steps">
               <li>
                 Open the app on your <strong>phone or computer</strong> and click <strong>Join Game</strong>—or open the
-                direct link from the Quizmaster's <strong>Copy Player Link</strong> button.
+                direct link from the DJ's <strong>Copy Player Link</strong> button.
               </li>
               <li>
                 Enter the 4-letter <strong>Room Code</strong> and your name. Players' devices stay silent—everyone
-                listens to the Quizmaster's speaker or video call audio.
+                listens to the DJ's speaker or video call audio.
               </li>
               <li>
                 The moment you recognize a track, hit <strong>BUZZ IN!</strong> The first player's buzz automatically
@@ -2953,17 +2953,17 @@
                 on that song while the music continues so other players can compete for the remaining half-point.
               </li>
               <li>
-                <strong>Guess the Theme (Optional Bonus):</strong> For mystery-themed playlists, the Quizmaster may turn
+                <strong>Guess the Theme (Optional Bonus):</strong> For mystery-themed playlists, the DJ may turn
                 on <strong>Guess the Theme</strong>, which adds a separate <strong>Guess Theme</strong> button below
                 your buzzer. Tap it anytime—even between songs—if you figure out the hidden link connecting the songs to
                 compete for bonus points. <em>Note: not every playlist has a hidden theme, so this button only appears
-                when the Quizmaster enables it.</em>
+                when the DJ enables it.</em>
               </li>
             </ol>
           </section>
 
           <section class="guide-section">
-            <h3>3. Running Each Round (Quizmaster)</h3>
+            <h3>3. Running Each Round (DJ)</h3>
             <ol class="guide-steps">
               <li>
                 Click <strong>Play Song</strong> to start the cued track and turn all players' buzzers live.
@@ -3015,7 +3015,7 @@
               </li>
             </ol>
             <p class="guide-tip">
-              <strong>Ad-free tip:</strong> Only the Quizmaster's browser plays YouTube. If you have YouTube Premium,
+              <strong>Ad-free tip:</strong> Only the DJ's browser plays YouTube. If you have YouTube Premium,
               stay signed into YouTube in the same browser (outside incognito mode) and the whole game will run ad-free
               for everyone.
             </p>
@@ -3258,6 +3258,54 @@ const firebaseConfig = {
       let fbAuth = null;
       let fbDb = null;
       let fbMod = null;
+      let fbAnalytics = null;
+      let fbAnalyticsMod = null;
+      let analyticsInitPending = Boolean(isFirebaseConfigured && firebaseConfig.measurementId);
+      const pendingAnalyticsEvents = [];
+
+      function trackEvent(eventName, params = {}) {
+        try {
+          if (fbAnalytics && fbAnalyticsMod && typeof fbAnalyticsMod.logEvent === "function") {
+            fbAnalyticsMod.logEvent(fbAnalytics, eventName, params);
+          } else if (analyticsInitPending && pendingAnalyticsEvents.length < 20) {
+            pendingAnalyticsEvents.push({ eventName, params });
+          }
+        } catch {
+          // Never interrupt gameplay if analytics is blocked
+        }
+      }
+
+      function initAnalyticsNonBlocking(app) {
+        if (!firebaseConfig.measurementId) {
+          analyticsInitPending = false;
+          return;
+        }
+        import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js")
+          .then(async (analyticsMod) => {
+            const supported = await analyticsMod.isSupported().catch(() => false);
+            if (!supported) {
+              analyticsInitPending = false;
+              pendingAnalyticsEvents.length = 0;
+              return;
+            }
+            fbAnalyticsMod = analyticsMod;
+            fbAnalytics = analyticsMod.getAnalytics(app);
+            analyticsInitPending = false;
+            while (pendingAnalyticsEvents.length > 0) {
+              const evt = pendingAnalyticsEvents.shift();
+              try {
+                fbAnalyticsMod.logEvent(fbAnalytics, evt.eventName, evt.params);
+              } catch {
+                // Ignore blocked analytics calls
+              }
+            }
+          })
+          .catch(() => {
+            // Gracefully ignore when analytics scripts are blocked by browser/extensions
+            analyticsInitPending = false;
+            pendingAnalyticsEvents.length = 0;
+          });
+      }
 
       async function initBackend() {
         if (isFirebaseConfigured) {
@@ -3270,6 +3318,7 @@ const firebaseConfig = {
           fbApp = fbMod.initializeApp({ ...firebaseConfig, databaseURL: resolvedDatabaseURL });
           fbAuth = fbMod.getAuth(fbApp);
           fbDb = fbMod.getDatabase(fbApp, resolvedDatabaseURL);
+          initAnalyticsNonBlocking(fbApp);
           document.getElementById("footer-sync-label").textContent = "Synced via Firebase Realtime Database";
 
           // Process any pending mobile redirect sign-in result cleanly
@@ -4175,7 +4224,7 @@ const firebaseConfig = {
         roomData: null,
         unsubscribe: null,
 
-        // Quizmaster state
+        // DJ state
         playlists: initialPlaylists,
         activePlaylistId: initialPlaylists[0].id,
         selectedTrackId: initialPlaylists[0].tracks[0].id,
@@ -4254,6 +4303,8 @@ const firebaseConfig = {
         }
       }
 
+      let lastTrackedView = null;
+
       async function applyRoute() {
         hideGlobalError();
         const { view, roomParam } = parseRoute();
@@ -4261,6 +4312,21 @@ const firebaseConfig = {
           teardownDisplayView();
         }
         state.view = view;
+
+        // Track SPA hash route changes (initial load page_view is auto-sent by Firebase Analytics)
+        if (lastTrackedView !== null && lastTrackedView !== view) {
+          const viewTitles = {
+            landing: "Moniker That Song — Home",
+            host: "Moniker That Song — DJ",
+            play: "Moniker That Song — Player",
+            display: "Moniker That Song — Share Screen",
+          };
+          trackEvent("page_view", {
+            page_title: viewTitles[view] || document.title,
+            page_path: view === "landing" ? "/" : `/${view}`,
+          });
+        }
+        lastTrackedView = view;
 
         // Toggle active sections
         Object.entries(views).forEach(([key, el]) => {
@@ -4330,7 +4396,7 @@ const firebaseConfig = {
       window.addEventListener("hashchange", applyRoute);
 
       /* ============================================================================
-         7. QUIZMASTER LOGIC (/host)
+         7. DJ LOGIC (/host)
          ============================================================================ */
       function generateRoomCode() {
         const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -4360,6 +4426,7 @@ const firebaseConfig = {
           }
 
           await dbApi.createRoom(code, state.uid);
+          trackEvent("room_created");
           state.roomCode = code;
           state.lastHandledBuzzerKey = null;
           state.playedTrackIds.clear();
@@ -6428,7 +6495,7 @@ const firebaseConfig = {
           "Return ONLY a valid JSON object (no extra commentary) in this exact format:",
           "{",
           '  "name": "Short Catchy Playlist Title",',
-          '  "description": "Brief explanation of the playlist theme or hidden connection for the Quizmaster.",',
+          '  "description": "Brief explanation of the playlist theme or hidden connection for the DJ.",',
           '  "theme": "3 to 5 short comma-separated search tags",',
           '  "tracks": [',
           "    {",
@@ -6442,7 +6509,7 @@ const firebaseConfig = {
           "}",
           "",
           "Rules:",
-          "- Include a clear, concise \"description\" explaining the theme or hidden connection so the Quizmaster understands it even if the title is playful or cryptic.",
+          "- Include a clear, concise \"description\" explaining the theme or hidden connection so the DJ understands it even if the title is playful or cryptic.",
           "- Include a short comma-separated \"theme\" tag list (3-5 keywords) for searching—do not repeat the user's raw prompt.",
           "- Use real, verified YouTube video IDs (official music videos or official audio tracks that allow embedding). Do not invent or guess video IDs.",
           "- Always set startSeconds to 0 so every song starts from the beginning.",
@@ -6702,12 +6769,13 @@ const firebaseConfig = {
           state.uid = await dbApi.ensureAuth();
           const exists = await dbApi.roomExists(code);
           if (!exists) {
-            errBox.textContent = `Room "${code}" was not found. Double-check the code with the Quizmaster.`;
+            errBox.textContent = `Room "${code}" was not found. Double-check the code with the DJ.`;
             errBox.classList.remove("hidden");
             return;
           }
 
           await dbApi.joinPlayer(code, state.uid, name);
+          trackEvent("room_joined");
           state.joinedRoomCode = code;
           state.playerName = name;
           state.lastVibratedBuzzerKey = null;
@@ -6880,7 +6948,7 @@ const firebaseConfig = {
             myIndex === 0 ? "YOU BUZZED FIRST! Answer out loud!" : "YOU'RE UP NEXT! Answer out loud!";
           buzzerSub.textContent =
             myIndex === 0
-              ? `Buzzed in at ${myTimeLabel} — tell the Quizmaster ${neededLabel}.`
+              ? `Buzzed in at ${myTimeLabel} — tell the DJ ${neededLabel}.`
               : `You were #${myIndex + 1} (${myTimeLabel} behind #1) — name ${neededLabel}!`;
 
           const buzzKey = `${room.roundId}_${activeBuzzer.uid}`;
@@ -6937,7 +7005,7 @@ const firebaseConfig = {
         } else {
           buzzerBtn.classList.add("buzzer-idle");
           buzzerBtn.disabled = true;
-          buzzerLabel.textContent = "Waiting for Quizmaster to start a song...";
+          buzzerLabel.textContent = "Waiting for the DJ to start a song...";
           buzzerSub.textContent = "Your buzzer lights up the moment the track starts.";
         }
 
@@ -6954,7 +7022,7 @@ const firebaseConfig = {
           liveQueueCard.classList.add("hidden");
         }
 
-        // Separate "Guess Theme" Button (only visible when Quizmaster enables Guess the Theme)
+        // Separate "Guess Theme" Button (only visible when the DJ enables Guess the Theme)
         const themeBtn = document.getElementById("btn-guess-theme");
         const themeLabel = document.getElementById("theme-guess-label");
         const themeSub = document.getElementById("theme-guess-sub");
@@ -6977,12 +7045,12 @@ const firebaseConfig = {
                 solved.uid === state.uid
                   ? `You guessed the theme! (+${formatScorePts(solved.points)})`
                   : `Theme guessed by ${solved.name} (+${formatScorePts(solved.points)})`;
-              themeSub.textContent = "Wait for the Quizmaster to start a new themed playlist.";
+              themeSub.textContent = "Wait for the DJ to start a new themed playlist.";
             } else if (myThemeIdx === 0) {
               themeBtn.classList.add("is-mine");
               themeBtn.disabled = true;
               themeLabel.textContent = `YOU'RE GUESSING THE THEME! (+${ptsStr})`;
-              themeSub.textContent = "Tell the Quizmaster the playlist theme out loud!";
+              themeSub.textContent = "Tell the DJ the playlist theme out loud!";
             } else if (myThemeIdx > 0) {
               themeBtn.classList.add("is-queued");
               themeBtn.disabled = true;
@@ -7134,7 +7202,7 @@ const firebaseConfig = {
             connectCard.classList.remove("hidden");
             arena.classList.add("hidden");
             const errBox = document.getElementById("display-connect-error");
-            errBox.textContent = `Room "${code}" was not found. Enter the 4-letter code from the Quizmaster screen.`;
+            errBox.textContent = `Room "${code}" was not found. Enter the 4-letter code from the DJ screen.`;
             errBox.classList.remove("hidden");
             return;
           }
@@ -7142,6 +7210,7 @@ const firebaseConfig = {
           connectCard.classList.add("hidden");
           arena.classList.remove("hidden");
           state.displayRoomCode = code;
+          trackEvent("display_connected");
           document.getElementById("display-room-code").textContent = code;
           if (ytApiReady) mountDisplayYouTubePlayer();
 
@@ -7726,7 +7795,7 @@ const firebaseConfig = {
             btn.textContent = "Enable Audio on Share Screen";
             btn.className = "btn btn-primary";
             status.textContent =
-              "Audio returned to the Quizmaster Control Screen. Click above anytime to route audio back here.";
+              "Audio returned to the DJ Control Screen. Click above anytime to route audio back here.";
           }
 
           sendAvMessage({
@@ -7788,7 +7857,7 @@ const firebaseConfig = {
 
     What these rules enforce:
       1. Only Firebase-authenticated users (including Anonymous Auth) can read/write.
-      2. Only the room's Quizmaster (hostUid) can change game state, roundId,
+      2. Only the room's DJ (hostUid) can change game state, roundId,
          lockedOutPlayers, revealedTrack, or modify any player's score.
       3. A player can register themselves (with initial score === 0) and update
          their own name, but cannot edit other players or inflate their own score.
