@@ -1047,6 +1047,72 @@
         display: block;
       }
 
+      .apple-monitor-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 30%, #1c2230 0%, #090c12 100%);
+        z-index: 2;
+      }
+
+      .apple-monitor-overlay.hidden {
+        display: none;
+      }
+
+      .apple-monitor-art {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .apple-monitor-fallback-icon {
+        font-size: 2.6rem;
+        color: var(--accent-gold);
+        opacity: 0.9;
+      }
+
+      .apple-monitor-badge {
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: rgba(10, 13, 19, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--text-primary);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: 0.01em;
+      }
+
+      .audio-source-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .audio-source-row label {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .audio-source-row .select {
+        flex: 1;
+        min-width: 0;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+
       .monitor-caption {
         width: 100%;
         font-size: 0.83rem;
@@ -1511,14 +1577,16 @@
       /* ==================== SPOILER BLUR & SHARE DISPLAY (/display) ==================== */
       .monitor-frame.is-blurred iframe,
       .monitor-frame.is-blurred #yt-player,
-      .monitor-frame.is-blurred #display-yt-player {
+      .monitor-frame.is-blurred #display-yt-player,
+      .monitor-frame.is-blurred .apple-monitor-overlay {
         filter: blur(24px) saturate(0.4) brightness(0.45);
         transform: scale(1.12);
         transition: filter 220ms var(--ease-out), transform 220ms var(--ease-out);
       }
 
       #display-monitor-frame.is-blurred iframe,
-      #display-monitor-frame.is-blurred #display-yt-player {
+      #display-monitor-frame.is-blurred #display-yt-player,
+      #display-monitor-frame.is-blurred .apple-monitor-overlay {
         filter: blur(36px) saturate(0.35) brightness(0.4);
         transform: scale(1.14);
       }
@@ -1526,6 +1594,7 @@
       .monitor-veil {
         position: absolute;
         inset: 0;
+        z-index: 3;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2637,9 +2706,21 @@
                 <h2 class="panel-title">Host Monitor</h2>
                 <span class="meta-line" id="yt-api-status">Ready</span>
               </div>
-              <div class="monitor-frame" id="host-monitor-frame" aria-label="YouTube Host Monitor">
+              <div class="monitor-frame" id="host-monitor-frame" aria-label="Host Audio & Video Monitor">
                 <div id="yt-player"></div>
-                <div class="monitor-veil">Video blurred until reveal</div>
+                <div id="host-apple-overlay" class="apple-monitor-overlay hidden">
+                  <img id="host-apple-art" class="apple-monitor-art hidden" alt="Album artwork" />
+                  <span id="host-apple-icon" class="apple-monitor-fallback-icon" aria-hidden="true">♪</span>
+                  <span class="apple-monitor-badge">Apple 30s Preview</span>
+                </div>
+                <div class="monitor-veil">Hidden until reveal</div>
+              </div>
+              <div class="audio-source-row">
+                <label for="host-audio-source">Audio:</label>
+                <select id="host-audio-source" class="select">
+                  <option value="youtube">YouTube (Apple 30s fallback)</option>
+                  <option value="apple">Apple 30s Preview (Ad-Free)</option>
+                </select>
               </div>
               <p class="monitor-caption" id="host-monitor-caption">
                 Audio plays from this device. Open Share Screen to stream audio to players without spoilers.
@@ -2846,13 +2927,19 @@
               <div class="panel display-monitor-row">
                 <div class="monitor-frame is-blurred" id="display-monitor-frame" aria-label="Share Screen Audio Monitor">
                   <div id="display-yt-player"></div>
+                  <div id="display-apple-overlay" class="apple-monitor-overlay hidden">
+                    <img id="display-apple-art" class="apple-monitor-art hidden" alt="Album artwork" />
+                    <span id="display-apple-icon" class="apple-monitor-fallback-icon" aria-hidden="true">♪</span>
+                    <span class="apple-monitor-badge">Apple 30s Preview · Ad-Free</span>
+                  </div>
                   <div class="monitor-veil">Hidden until reveal</div>
                 </div>
                 <div class="display-audio-info">
                   <h3>Share Screen Audio Monitor</h3>
                   <p id="display-audio-status">
-                    Click <strong>Enable Audio on Share Screen</strong> above to route YouTube audio through this tab
-                    for Zoom, Meet, Discord, or TV casting. Video stays blurred until the song is revealed.
+                    Click <strong>Enable Audio on Share Screen</strong> above to route YouTube or Apple 30s Preview audio
+                    through this tab for Zoom, Meet, Discord, or TV casting. Video and album art stay blurred until the
+                    song is revealed.
                   </p>
                 </div>
               </div>
@@ -3015,9 +3102,11 @@
               </li>
             </ol>
             <p class="guide-tip">
-              <strong>Ad-free tip:</strong> Only the DJ's browser plays YouTube. If you have YouTube Premium,
-              stay signed into YouTube in the same browser (outside incognito mode) and the whole game will run ad-free
-              for everyone.
+              <strong>Ad-free options:</strong> Switch the <strong>Audio</strong> dropdown in the Host Monitor to
+              <strong>Apple 30s Preview (Ad-Free)</strong> for instant 30-second audio clips with zero ads (no Apple
+              account needed). Or keep it on <strong>YouTube (Apple 30s fallback)</strong> to play full tracks and music
+              videos—if a YouTube video fails to embed, the app automatically falls back to the 30-second Apple preview.
+              Only the DJ's browser plays YouTube, so signing into YouTube Premium there also makes YouTube mode ad-free.
             </p>
           </section>
         </div>
@@ -3144,6 +3233,114 @@ const firebaseConfig = {
             { id: "ss10", title: "Smells Like Teen Spirit", artist: "Paul Anka", youtubeVideoId: "RpB1yuQmp9I", startSeconds: 0 },
             { id: "ss11", title: "The Boys of Summer", artist: "The Ataris", youtubeVideoId: "47FRn_ye5lc", startSeconds: 0 },
             { id: "ss12", title: "Heart of Glass", artist: "Nouvelle Vague", youtubeVideoId: "hmHok6t_D-w", startSeconds: 0 },
+          ],
+        },
+        {
+          id: "all-ages-easy-mode-100",
+          name: "All-Ages Easy Mode (100 Classics)",
+          theme: "all ages, easy mode, classics, pop, rock, soul, disco, party",
+          description: "One hundred massive, cross-generational hits spanning the 1950s through the 2020s—every single one built around an unmistakable 1-to-2-second intro.",
+          tracks: [
+            { id: "aa1", title: "Bohemian Rhapsody", artist: "Queen", youtubeVideoId: "fJ9rUzIMcZQ", startSeconds: 0 },
+            { id: "aa2", title: "Billie Jean", artist: "Michael Jackson", youtubeVideoId: "Zi_XLOBDo_Y", startSeconds: 0 },
+            { id: "aa3", title: "Hey Jude", artist: "The Beatles", youtubeVideoId: "A_MjCqQoLLA", startSeconds: 0 },
+            { id: "aa4", title: "Uptown Funk", artist: "Mark Ronson feat. Bruno Mars", youtubeVideoId: "OPf0YbXqDm0", startSeconds: 0 },
+            { id: "aa5", title: "Dancing Queen", artist: "ABBA", youtubeVideoId: "xFrGuyw1V8s", startSeconds: 0 },
+            { id: "aa6", title: "I Wanna Dance with Somebody", artist: "Whitney Houston", youtubeVideoId: "eH3giaIzONA", startSeconds: 0 },
+            { id: "aa7", title: "Rocket Man", artist: "Elton John", youtubeVideoId: "DtVBCG6ThDk", startSeconds: 0 },
+            { id: "aa8", title: "Take On Me", artist: "a-ha", youtubeVideoId: "djV11Xbc914", startSeconds: 0 },
+            { id: "aa9", title: "Happy", artist: "Pharrell Williams", youtubeVideoId: "ZbZSe6N_BXs", startSeconds: 0 },
+            { id: "aa10", title: "Don't Stop Believin'", artist: "Journey", youtubeVideoId: "1k8craCGpgs", startSeconds: 0 },
+            { id: "aa11", title: "Lean on Me", artist: "Bill Withers", youtubeVideoId: "fOZ-MySzAac", startSeconds: 0 },
+            { id: "aa12", title: "Hey Ya!", artist: "Outkast", youtubeVideoId: "PWgvGjAhvIw", startSeconds: 0 },
+            { id: "aa13", title: "Superstition", artist: "Stevie Wonder", youtubeVideoId: "0CFuCYNx-1g", startSeconds: 0 },
+            { id: "aa14", title: "Shake It Off", artist: "Taylor Swift", youtubeVideoId: "nfWlot6h_JM", startSeconds: 0 },
+            { id: "aa15", title: "(I Can't Get No) Satisfaction", artist: "The Rolling Stones", youtubeVideoId: "nrIPxlFzDi0", startSeconds: 0 },
+            { id: "aa16", title: "September", artist: "Earth, Wind & Fire", youtubeVideoId: "Gs069dndIYk", startSeconds: 0 },
+            { id: "aa17", title: "Rolling in the Deep", artist: "Adele", youtubeVideoId: "rYEDA3JcQqw", startSeconds: 0 },
+            { id: "aa18", title: "Three Little Birds", artist: "Bob Marley & The Wailers", youtubeVideoId: "HNBCVM4KbUM", startSeconds: 0 },
+            { id: "aa19", title: "Smells Like Teen Spirit", artist: "Nirvana", youtubeVideoId: "hTWKbfoikeg", startSeconds: 0 },
+            { id: "aa20", title: "Stayin' Alive", artist: "Bee Gees", youtubeVideoId: "fNFzfwLM72c", startSeconds: 0 },
+            { id: "aa21", title: "Ain't No Mountain High Enough", artist: "Marvin Gaye & Tammi Terrell", youtubeVideoId: "ABfQuZqq8wg", startSeconds: 0 },
+            { id: "aa22", title: "Single Ladies (Put a Ring on It)", artist: "Beyoncé", youtubeVideoId: "4m1EFMoRFvY", startSeconds: 0 },
+            { id: "aa23", title: "My Girl", artist: "The Temptations", youtubeVideoId: "C_CSjcm-z1w", startSeconds: 0 },
+            { id: "aa24", title: "Livin' on a Prayer", artist: "Bon Jovi", youtubeVideoId: "lDK9QqIzhwk", startSeconds: 0 },
+            { id: "aa25", title: "Girls Just Want to Have Fun", artist: "Cyndi Lauper", youtubeVideoId: "PIb6AZdTr-A", startSeconds: 0 },
+            { id: "aa26", title: "Blinding Lights", artist: "The Weeknd", youtubeVideoId: "4NRXx6U8ABQ", startSeconds: 0 },
+            { id: "aa27", title: "Jolene", artist: "Dolly Parton", youtubeVideoId: "Ixrje2rXLMA", startSeconds: 0 },
+            { id: "aa28", title: "Africa", artist: "Toto", youtubeVideoId: "FTQbiNvZqaY", startSeconds: 0 },
+            { id: "aa29", title: "Respect", artist: "Aretha Franklin", youtubeVideoId: "6FOUqQt3Kg0", startSeconds: 0 },
+            { id: "aa30", title: "Viva La Vida", artist: "Coldplay", youtubeVideoId: "dvgZkm1xWPE", startSeconds: 0 },
+            { id: "aa31", title: "Hotel California", artist: "Eagles", youtubeVideoId: "BciS5krYL80", startSeconds: 0 },
+            { id: "aa32", title: "Shape of You", artist: "Ed Sheeran", youtubeVideoId: "JGwWNGJdvx8", startSeconds: 0 },
+            { id: "aa33", title: "Sweet Caroline", artist: "Neil Diamond", youtubeVideoId: "1vhFnTjia_I", startSeconds: 0 },
+            { id: "aa34", title: "I Want It That Way", artist: "Backstreet Boys", youtubeVideoId: "4fndeDfaWCg", startSeconds: 0 },
+            { id: "aa35", title: "Can't Help Falling in Love", artist: "Elvis Presley", youtubeVideoId: "vGJTaP6anOU", startSeconds: 0 },
+            { id: "aa36", title: "Can't Stop the Feeling!", artist: "Justin Timberlake", youtubeVideoId: "ru0K8uYEZWw", startSeconds: 0 },
+            { id: "aa37", title: "Dreams", artist: "Fleetwood Mac", youtubeVideoId: "mrZRURcb1cM", startSeconds: 0 },
+            { id: "aa38", title: "Like a Prayer", artist: "Madonna", youtubeVideoId: "79fzeNUqQbQ", startSeconds: 0 },
+            { id: "aa39", title: "Brown Eyed Girl", artist: "Van Morrison", youtubeVideoId: "UfmkgQRmmeE", startSeconds: 0 },
+            { id: "aa40", title: "Piano Man", artist: "Billy Joel", youtubeVideoId: "gxEPV4kolz0", startSeconds: 0 },
+            { id: "aa41", title: "Wonderwall", artist: "Oasis", youtubeVideoId: "bx1Bh8ZvH84", startSeconds: 0 },
+            { id: "aa42", title: "I Will Survive", artist: "Gloria Gaynor", youtubeVideoId: "6dYWe1c3OyU", startSeconds: 0 },
+            { id: "aa43", title: "24K Magic", artist: "Bruno Mars", youtubeVideoId: "UqyT8IEBkvY", startSeconds: 0 },
+            { id: "aa44", title: "Stand by Me", artist: "Ben E. King", youtubeVideoId: "hwZNL7QVJjE", startSeconds: 0 },
+            { id: "aa45", title: "Wannabe", artist: "Spice Girls", youtubeVideoId: "gJLIiF15wjQ", startSeconds: 0 },
+            { id: "aa46", title: "Eye of the Tiger", artist: "Survivor", youtubeVideoId: "btPJPFnesV4", startSeconds: 0 },
+            { id: "aa47", title: "Ring of Fire", artist: "Johnny Cash", youtubeVideoId: "1WaV2x8GXj0", startSeconds: 0 },
+            { id: "aa48", title: "Levitating", artist: "Dua Lipa", youtubeVideoId: "TUVcZfQe-Kw", startSeconds: 0 },
+            { id: "aa49", title: "Purple Rain", artist: "Prince", youtubeVideoId: "TvnYmWpD_T8", startSeconds: 0 },
+            { id: "aa50", title: "We Will Rock You", artist: "Queen", youtubeVideoId: "-tJYN-eG1zk", startSeconds: 0 },
+            { id: "aa51", title: "Back in Black", artist: "AC/DC", youtubeVideoId: "pAgnJDJN4VA", startSeconds: 0 },
+            { id: "aa52", title: "Someone Like You", artist: "Adele", youtubeVideoId: "hLQl3WQQoQ0", startSeconds: 0 },
+            { id: "aa53", title: "Everybody Wants to Rule the World", artist: "Tears for Fears", youtubeVideoId: "aGCdLKXNF3w", startSeconds: 0 },
+            { id: "aa54", title: "Jump", artist: "Van Halen", youtubeVideoId: "SwYN7mTi6HM", startSeconds: 0 },
+            { id: "aa55", title: "Call Me Maybe", artist: "Carly Rae Jepsen", youtubeVideoId: "fWNaR-rxAic", startSeconds: 0 },
+            { id: "aa56", title: "Signed, Sealed, Delivered I'm Yours", artist: "Stevie Wonder", youtubeVideoId: "6To0rMoG9tM", startSeconds: 0 },
+            { id: "aa57", title: "Every Breath You Take", artist: "The Police", youtubeVideoId: "OMOGaugKpzs", startSeconds: 0 },
+            { id: "aa58", title: "What's Going On", artist: "Marvin Gaye", youtubeVideoId: "H-kA3UtBj4M", startSeconds: 0 },
+            { id: "aa59", title: "Sweet Child o' Mine", artist: "Guns N' Roses", youtubeVideoId: "1w7OgIMMRc4", startSeconds: 0 },
+            { id: "aa60", title: "Tiny Dancer", artist: "Elton John", youtubeVideoId: "yYcyacKBExs", startSeconds: 0 },
+            { id: "aa61", title: "We Found Love", artist: "Rihanna feat. Calvin Harris", youtubeVideoId: "tg00YEETFzg", startSeconds: 0 },
+            { id: "aa62", title: "Come Together", artist: "The Beatles", youtubeVideoId: "45cYwDMibGo", startSeconds: 0 },
+            { id: "aa63", title: "Thriller", artist: "Michael Jackson", youtubeVideoId: "sOnqjkJTMaA", startSeconds: 0 },
+            { id: "aa64", title: "Get Lucky", artist: "Daft Punk feat. Pharrell Williams", youtubeVideoId: "5NV6Rdv1a3I", startSeconds: 0 },
+            { id: "aa65", title: "Sweet Dreams (Are Made of This)", artist: "Eurythmics", youtubeVideoId: "qeMFqkcPYcg", startSeconds: 0 },
+            { id: "aa66", title: "Sweet Home Alabama", artist: "Lynyrd Skynyrd", youtubeVideoId: "ye5BuYf8q4o", startSeconds: 0 },
+            { id: "aa67", title: "Firework", artist: "Katy Perry", youtubeVideoId: "QGJuMBdaqIw", startSeconds: 0 },
+            { id: "aa68", title: "Like a Rolling Stone", artist: "Bob Dylan", youtubeVideoId: "IwOfCgkyEj0", startSeconds: 0 },
+            { id: "aa69", title: "Never Gonna Give You Up", artist: "Rick Astley", youtubeVideoId: "dQw4w9WgXcQ", startSeconds: 0 },
+            { id: "aa70", title: "Mr. Brightside", artist: "The Killers", youtubeVideoId: "gGdGFtwCNBE", startSeconds: 0 },
+            { id: "aa71", title: "(Sittin' On) The Dock of the Bay", artist: "Otis Redding", youtubeVideoId: "rTVjnBo96Ug", startSeconds: 0 },
+            { id: "aa72", title: "I Will Always Love You", artist: "Whitney Houston", youtubeVideoId: "3JWTaaS7LdU", startSeconds: 0 },
+            { id: "aa73", title: "Johnny B. Goode", artist: "Chuck Berry", youtubeVideoId: "Y_u5n9r3z4Q", startSeconds: 0 },
+            { id: "aa74", title: "Shallow", artist: "Lady Gaga & Bradley Cooper", youtubeVideoId: "bo_efYhYU2A", startSeconds: 0 },
+            { id: "aa75", title: "You Make My Dreams (Come True)", artist: "Hall & Oates", youtubeVideoId: "EErSKhC0CZs", startSeconds: 0 },
+            { id: "aa76", title: "Good Vibrations", artist: "The Beach Boys", youtubeVideoId: "apBWI6xrbLY", startSeconds: 0 },
+            { id: "aa77", title: "Call Me", artist: "Blondie", youtubeVideoId: "StKVS0eI85I", startSeconds: 0 },
+            { id: "aa78", title: "Yeah!", artist: "Usher feat. Lil Jon & Ludacris", youtubeVideoId: "GxBSyx85Kp8", startSeconds: 0 },
+            { id: "aa79", title: "Fly Me to the Moon", artist: "Frank Sinatra", youtubeVideoId: "ZEcqHA7dbwM", startSeconds: 0 },
+            { id: "aa80", title: "Under the Bridge", artist: "Red Hot Chili Peppers", youtubeVideoId: "GLvohMXgcBo", startSeconds: 0 },
+            { id: "aa81", title: "Good as Hell", artist: "Lizzo", youtubeVideoId: "vuq-VAiW9kw", startSeconds: 0 },
+            { id: "aa82", title: "The Sound of Silence", artist: "Simon & Garfunkel", youtubeVideoId: "4fWyzwo1xg0", startSeconds: 0 },
+            { id: "aa83", title: "Hungry Like the Wolf", artist: "Duran Duran", youtubeVideoId: "oJL-lCzEXgI", startSeconds: 0 },
+            { id: "aa84", title: "Sorry", artist: "Justin Bieber", youtubeVideoId: "fRh_vgS2dFE", startSeconds: 0 },
+            { id: "aa85", title: "Seven Nation Army", artist: "The White Stripes", youtubeVideoId: "0J2QdDbelmY", startSeconds: 0 },
+            { id: "aa86", title: "Hound Dog", artist: "Elvis Presley", youtubeVideoId: "-eHJ12Vhpyc", startSeconds: 0 },
+            { id: "aa87", title: "I Gotta Feeling", artist: "Black Eyed Peas", youtubeVideoId: "uSD4vsh1zDA", startSeconds: 0 },
+            { id: "aa88", title: "bad guy", artist: "Billie Eilish", youtubeVideoId: "DyDfgMOUjCI", startSeconds: 0 },
+            { id: "aa89", title: "Let's Dance", artist: "David Bowie", youtubeVideoId: "VbD_kBJc_gI", startSeconds: 0 },
+            { id: "aa90", title: "What a Wonderful World", artist: "Louis Armstrong", youtubeVideoId: "rBrd_3VMC3c", startSeconds: 0 },
+            { id: "aa91", title: "Moves Like Jagger", artist: "Maroon 5", youtubeVideoId: "iEPTlhBmwRg", startSeconds: 0 },
+            { id: "aa92", title: "Born to Run", artist: "Bruce Springsteen", youtubeVideoId: "IxuThNgl3YA", startSeconds: 0 },
+            { id: "aa93", title: "Watermelon Sugar", artist: "Harry Styles", youtubeVideoId: "E07s5ZYygMg", startSeconds: 0 },
+            { id: "aa94", title: "Hit the Road Jack", artist: "Ray Charles", youtubeVideoId: "uSihqSwEcsg", startSeconds: 0 },
+            { id: "aa95", title: "Clocks", artist: "Coldplay", youtubeVideoId: "d020hcWA_Wg", startSeconds: 0 },
+            { id: "aa96", title: "Y.M.C.A.", artist: "Village People", youtubeVideoId: "CS9OO0S5w2k", startSeconds: 0 },
+            { id: "aa97", title: "Walking on Sunshine", artist: "Katrina & The Waves", youtubeVideoId: "iPUmE-tne5U", startSeconds: 0 },
+            { id: "aa98", title: "Forget You", artist: "CeeLo Green", youtubeVideoId: "bKxodgpyGec", startSeconds: 0 },
+            { id: "aa99", title: "Here Comes the Sun", artist: "The Beatles", youtubeVideoId: "KQetemT1sWc", startSeconds: 0 },
+            { id: "aa100", title: "Mamma Mia", artist: "ABBA", youtubeVideoId: "unfzfe8f9NI", startSeconds: 0 },
           ],
         },
       ];
@@ -3947,7 +4144,329 @@ const firebaseConfig = {
 
       let displayShouldAutoPlay = false;
 
+      /* ============================================================================
+         5B. APPLE MUSIC / ITUNES 30-SECOND AUDIO PREVIEW ENGINE & FALLBACK
+         ============================================================================ */
+      const AUDIO_SOURCE_KEY = "moniker_audio_source_v1";
+
+      function getSavedAudioSource() {
+        try {
+          return localStorage.getItem(AUDIO_SOURCE_KEY) === "apple" ? "apple" : "youtube";
+        } catch {
+          return "youtube";
+        }
+      }
+
+      const applePreviewCache = new Map();
+      let hostActiveBackend = "youtube"; // "youtube" | "apple"
+      let displayActiveBackend = "youtube"; // "youtube" | "apple"
+      let playRequestSeq = 0;
+      let currentPlayTriedFallback = false;
+
+      const hostAppleAudio = new Audio();
+      hostAppleAudio.preload = "auto";
+      const displayAppleAudio = new Audio();
+      displayAppleAudio.preload = "auto";
+
+      function normalizeMusicText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/\s*\((feat\.|ft\.|remaster|radio edit|single|album|version|original|explicit|clean)[^)]*\)/gi, " ")
+          .replace(/\s*\[[^\]]*\]/g, " ")
+          .replace(/&/g, " and ")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function fetchItunesJsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cbName = `__itunesCb_${Date.now()}_${Math.floor(Math.random() * 1e6)}`;
+          const script = document.createElement("script");
+          let done = false;
+          const cleanup = () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try {
+              delete window[cbName];
+            } catch {
+              window[cbName] = undefined;
+            }
+          };
+          const timer = setTimeout(() => {
+            if (done) return;
+            done = true;
+            cleanup();
+            reject(new Error("Apple Music preview lookup timed out."));
+          }, 8000);
+
+          window[cbName] = (data) => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(data);
+          };
+          script.onerror = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error("Apple Music preview lookup failed."));
+          };
+          script.src = `${url}&callback=${cbName}`;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function queryItunesSearch(term) {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=10`;
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch {
+          return await fetchItunesJsonp(url);
+        }
+      }
+
+      function scoreItunesCandidate(item, normTitle, normArtist, rawQueryLower) {
+        if (!item || !item.previewUrl) return -999;
+        const candTitle = normalizeMusicText(item.trackName);
+        const candArtist = normalizeMusicText(item.artistName);
+        const candFull = `${candTitle} ${candArtist} ${normalizeMusicText(item.collectionName)}`;
+        let score = 0;
+
+        if (normTitle) {
+          if (candTitle === normTitle) score += 60;
+          else if (candTitle.includes(normTitle) || normTitle.includes(candTitle)) score += 35;
+          else {
+            const titleWords = normTitle.split(" ").filter((w) => w.length > 2);
+            const matched = titleWords.filter((w) => candTitle.includes(w)).length;
+            if (titleWords.length) score += Math.round((matched / titleWords.length) * 28);
+          }
+        }
+
+        if (normArtist && normArtist !== "unknown artist") {
+          if (candArtist === normArtist) score += 50;
+          else if (candArtist.includes(normArtist) || normArtist.includes(candArtist)) score += 32;
+          else {
+            const artistWords = normArtist.split(" ").filter((w) => w.length > 2);
+            const matched = artistWords.filter((w) => candArtist.includes(w)).length;
+            if (artistWords.length) score += Math.round((matched / artistWords.length) * 24);
+          }
+        }
+
+        // Penalize karaoke / tribute / instrumental / lullaby covers unless requested
+        const penaltyTerms = ["karaoke", "tribute", "lullaby", "ringtone", "8 bit", "made famous by", "instrumental"];
+        for (const bad of penaltyTerms) {
+          if (candFull.includes(bad) && !rawQueryLower.includes(bad)) {
+            score -= 45;
+          }
+        }
+
+        return score;
+      }
+
+      async function lookupApplePreview(track) {
+        if (!track || !track.title) return null;
+        const normTitle = normalizeMusicText(track.title);
+        const normArtist = normalizeMusicText(track.artist);
+        const cacheKey = `${normTitle}||${normArtist}`;
+        if (applePreviewCache.has(cacheKey)) {
+          return applePreviewCache.get(cacheKey);
+        }
+
+        const queries = [];
+        const artistClean = track.artist && !/^unknown artist$/i.test(track.artist) && !/^video id:/i.test(track.artist)
+          ? track.artist
+          : "";
+        if (artistClean) queries.push(`${track.title} ${artistClean}`);
+        if (normTitle && normArtist && `${normTitle} ${normArtist}` !== `${track.title} ${artistClean}`.toLowerCase()) {
+          queries.push(`${normTitle} ${normArtist}`);
+        }
+        queries.push(track.title);
+
+        const rawQueryLower = `${track.title} ${artistClean}`.toLowerCase();
+        let best = null;
+        let bestScore = -1;
+
+        for (const q of queries) {
+          try {
+            const data = await queryItunesSearch(q);
+            const results = Array.isArray(data?.results) ? data.results : [];
+            for (const item of results) {
+              const s = scoreItunesCandidate(item, normTitle, normArtist, rawQueryLower);
+              if (s > bestScore) {
+                bestScore = s;
+                best = item;
+              }
+            }
+            if (best && bestScore >= 40) break;
+          } catch {
+            // Try next query variation
+          }
+        }
+
+        if (!best || !best.previewUrl || bestScore < 15) {
+          applePreviewCache.set(cacheKey, null);
+          return null;
+        }
+
+        const rawArt = typeof best.artworkUrl100 === "string" ? best.artworkUrl100 : "";
+        const artworkUrl = rawArt.startsWith("https://")
+          ? rawArt.replace(/100x100bb/i, "600x600bb")
+          : "";
+
+        const result = {
+          previewUrl: best.previewUrl,
+          artworkUrl,
+          trackName: best.trackName || track.title,
+          artistName: best.artistName || track.artist,
+        };
+        applePreviewCache.set(cacheKey, result);
+        return result;
+      }
+
+      function showMonitorAppleOverlay(prefix, artworkUrl, visible) {
+        const overlay = document.getElementById(`${prefix}-apple-overlay`);
+        const img = document.getElementById(`${prefix}-apple-art`);
+        const icon = document.getElementById(`${prefix}-apple-icon`);
+        if (!overlay) return;
+        overlay.classList.toggle("hidden", !visible);
+        if (!visible) return;
+        if (img && icon) {
+          if (artworkUrl && artworkUrl.startsWith("https://")) {
+            img.src = artworkUrl;
+            img.classList.remove("hidden");
+            icon.classList.add("hidden");
+          } else {
+            img.removeAttribute("src");
+            img.classList.add("hidden");
+            icon.classList.remove("hidden");
+          }
+        }
+      }
+
+      hostAppleAudio.addEventListener("playing", () => {
+        if (hostActiveBackend !== "apple") return;
+        const statusEl = document.getElementById("yt-api-status");
+        if (statusEl && !statusEl.textContent.includes("fallback")) {
+          statusEl.textContent = "Playing Apple 30s";
+        }
+        updatePauseResumeLabel(false);
+      });
+
+      hostAppleAudio.addEventListener("pause", () => {
+        if (hostActiveBackend !== "apple") return;
+        if (!hostAppleAudio.ended) {
+          document.getElementById("yt-api-status").textContent = "Paused (Apple 30s)";
+        }
+        updatePauseResumeLabel(true);
+      });
+
+      hostAppleAudio.addEventListener("ended", () => {
+        if (hostActiveBackend !== "apple") return;
+        document.getElementById("yt-api-status").textContent = "30s Preview Ended";
+        updatePauseResumeLabel(true);
+      });
+
+      hostAppleAudio.addEventListener("error", () => {
+        if (hostActiveBackend !== "apple" || !hostAppleAudio.getAttribute("src")) return;
+        handleApplePlaybackError("Apple 30s preview stream could not be played.");
+      });
+
+      displayAppleAudio.addEventListener("playing", () => {
+        if (displayActiveBackend !== "apple") return;
+        sendAvMessage({ type: "DISPLAY_YT_STATE", roomCode: state.displayRoomCode, status: "playing", source: "apple" });
+      });
+
+      displayAppleAudio.addEventListener("pause", () => {
+        if (displayActiveBackend !== "apple") return;
+        if (!displayAppleAudio.ended) {
+          sendAvMessage({ type: "DISPLAY_YT_STATE", roomCode: state.displayRoomCode, status: "paused", source: "apple" });
+        }
+      });
+
+      displayAppleAudio.addEventListener("ended", () => {
+        if (displayActiveBackend !== "apple") return;
+        sendAvMessage({ type: "DISPLAY_YT_STATE", roomCode: state.displayRoomCode, status: "ended", source: "apple" });
+      });
+
+      displayAppleAudio.addEventListener("error", () => {
+        if (displayActiveBackend !== "apple" || !displayAppleAudio.getAttribute("src")) return;
+        sendAvMessage({
+          type: "DISPLAY_APPLE_ERROR",
+          roomCode: state.displayRoomCode,
+          message: "Apple 30s preview stream could not be played on Share Screen.",
+        });
+      });
+
+      function stopHostAppleAudio() {
+        try {
+          hostAppleAudio.pause();
+          hostAppleAudio.removeAttribute("src");
+          hostAppleAudio.load();
+        } catch {
+          // Ignore reset errors
+        }
+        showMonitorAppleOverlay("host", "", false);
+      }
+
+      function stopDisplayAppleAudio() {
+        try {
+          displayAppleAudio.pause();
+          displayAppleAudio.removeAttribute("src");
+          displayAppleAudio.load();
+        } catch {
+          // Ignore reset errors
+        }
+        showMonitorAppleOverlay("display", "", false);
+      }
+
+      function hostPlayApple(previewUrl, artworkUrl, statusText = "Playing Apple 30s") {
+        hideYouTubeError();
+        if (ytPlayer && ytPlayerReady && typeof ytPlayer.stopVideo === "function") {
+          ytPlayer.stopVideo();
+        }
+        hostActiveBackend = "apple";
+        showMonitorAppleOverlay("host", artworkUrl, true);
+        document.getElementById("yt-api-status").textContent = statusText;
+        hostAppleAudio.src = previewUrl;
+        hostAppleAudio.currentTime = 0;
+        const p = hostAppleAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch((err) => {
+            if (err && err.name === "AbortError") return;
+            handleApplePlaybackError("Browser blocked audio playback. Click Play Song again to allow audio.");
+          });
+        }
+      }
+
+      function displayPlayApple(previewUrl, artworkUrl) {
+        displayShouldAutoPlay = false;
+        if (displayYtPlayer && displayYtReady && typeof displayYtPlayer.stopVideo === "function") {
+          displayYtPlayer.stopVideo();
+        }
+        displayActiveBackend = "apple";
+        showMonitorAppleOverlay("display", artworkUrl, true);
+        displayAppleAudio.src = previewUrl;
+        displayAppleAudio.currentTime = 0;
+        const p = displayAppleAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch((err) => {
+            if (err && err.name === "AbortError") return;
+            sendAvMessage({
+              type: "DISPLAY_APPLE_ERROR",
+              roomCode: state.displayRoomCode,
+              message: "Share Screen browser blocked autoplay. Click Enable Audio on Share Screen again.",
+            });
+          });
+        }
+      }
+
       function displayPlayTrack(videoId, startSeconds = 0) {
+        stopDisplayAppleAudio();
+        displayActiveBackend = "youtube";
         if (!displayYtPlayer || !displayYtReady) {
           pendingDisplayVideoCommand = { videoId, startSeconds };
           mountDisplayYouTubePlayer();
@@ -3965,12 +4484,23 @@ const firebaseConfig = {
 
       function displayPause() {
         displayShouldAutoPlay = false;
+        if (displayActiveBackend === "apple") {
+          displayAppleAudio.pause();
+          return;
+        }
         if (displayYtPlayer && displayYtReady && typeof displayYtPlayer.pauseVideo === "function") {
           displayYtPlayer.pauseVideo();
         }
       }
 
       function displayResume() {
+        if (displayActiveBackend === "apple") {
+          if (displayAppleAudio.ended || (displayAppleAudio.duration && displayAppleAudio.currentTime >= displayAppleAudio.duration - 0.1)) {
+            displayAppleAudio.currentTime = 0;
+          }
+          displayAppleAudio.play().catch(() => {});
+          return;
+        }
         if (displayYtPlayer && displayYtReady && typeof displayYtPlayer.playVideo === "function") {
           displayShouldAutoPlay = true;
           displayYtPlayer.unMute?.();
@@ -3981,6 +4511,7 @@ const firebaseConfig = {
 
       function displayStop() {
         displayShouldAutoPlay = false;
+        stopDisplayAppleAudio();
         if (displayYtPlayer && displayYtReady && typeof displayYtPlayer.stopVideo === "function") {
           displayYtPlayer.stopVideo();
         }
@@ -3988,6 +4519,8 @@ const firebaseConfig = {
 
       function ytPlayTrack(videoId, startSeconds = 0) {
         hideYouTubeError();
+        stopHostAppleAudio();
+        hostActiveBackend = "youtube";
         if (!ytPlayer || !ytPlayerReady) {
           pendingVideoCommand = { videoId, startSeconds };
           mountYouTubePlayer();
@@ -4000,18 +4533,30 @@ const firebaseConfig = {
       }
 
       function ytPause() {
+        if (hostActiveBackend === "apple") {
+          hostAppleAudio.pause();
+          return;
+        }
         if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === "function") {
           ytPlayer.pauseVideo();
         }
       }
 
       function ytResume() {
+        if (hostActiveBackend === "apple") {
+          if (hostAppleAudio.ended || (hostAppleAudio.duration && hostAppleAudio.currentTime >= hostAppleAudio.duration - 0.1)) {
+            hostAppleAudio.currentTime = 0;
+          }
+          hostAppleAudio.play().catch(() => {});
+          return;
+        }
         if (ytPlayer && ytPlayerReady && typeof ytPlayer.playVideo === "function") {
           ytPlayer.playVideo();
         }
       }
 
       function ytStop() {
+        stopHostAppleAudio();
         if (ytPlayer && ytPlayerReady && typeof ytPlayer.stopVideo === "function") {
           ytPlayer.stopVideo();
         }
@@ -4026,8 +4571,8 @@ const firebaseConfig = {
         }
       }
 
-      function controlPlayTrack(videoId, startSeconds = 0) {
-        hideYouTubeError();
+      function dispatchYouTubePlay(videoId, startSeconds = 0) {
+        hostActiveBackend = "youtube";
         if (state.displayAudioActive) {
           ytStop();
           sendAvMessage({ type: "AV_PLAY", roomCode: state.roomCode, videoId, startSeconds });
@@ -4036,6 +4581,65 @@ const firebaseConfig = {
         } else {
           ytPlayTrack(videoId, startSeconds);
         }
+      }
+
+      function dispatchApplePlay(previewUrl, artworkUrl, isFallback = false) {
+        hostActiveBackend = "apple";
+        if (state.displayAudioActive) {
+          ytStop();
+          showMonitorAppleOverlay("host", artworkUrl, true);
+          sendAvMessage({ type: "AV_PLAY_APPLE", roomCode: state.roomCode, previewUrl, artworkUrl });
+          document.getElementById("yt-api-status").textContent = isFallback
+            ? "Apple 30s on Share (YT fallback)"
+            : "Apple 30s on Share Screen";
+          updatePauseResumeLabel(false);
+        } else {
+          hostPlayApple(previewUrl, artworkUrl, isFallback ? "Apple 30s (YT fallback)" : "Playing Apple 30s");
+        }
+      }
+
+      async function controlPlayTrack(trackOrVideoId, startSeconds = 0) {
+        hideYouTubeError();
+        const mySeq = ++playRequestSeq;
+        currentPlayTriedFallback = false;
+
+        const track =
+          trackOrVideoId && typeof trackOrVideoId === "object"
+            ? trackOrVideoId
+            : {
+                title: "",
+                artist: "",
+                youtubeVideoId: String(trackOrVideoId || ""),
+                startSeconds: Number(startSeconds) || 0,
+              };
+
+        const videoId = String(track.youtubeVideoId || "").trim();
+        const preferApple = state.audioSource === "apple" || !videoId;
+
+        if (preferApple) {
+          document.getElementById("yt-api-status").textContent = "Finding Apple 30s preview...";
+          const preview = await lookupApplePreview(track);
+          if (mySeq !== playRequestSeq) return;
+
+          if (preview && preview.previewUrl) {
+            dispatchApplePlay(preview.previewUrl, preview.artworkUrl, false);
+            return;
+          }
+
+          // Fallback to YouTube if Apple Music doesn't carry this song (e.g. obscure cover/theme)
+          if (videoId) {
+            currentPlayTriedFallback = true;
+            dispatchYouTubePlay(videoId, track.startSeconds);
+            return;
+          }
+
+          showPlaybackError(
+            `No Apple 30s preview found for "${track.title}" by ${track.artist}, and this track has no YouTube ID. Skip to the next track or add a YouTube ID in Edit JSON.`
+          );
+          return;
+        }
+
+        dispatchYouTubePlay(videoId, track.startSeconds);
       }
 
       function controlPause() {
@@ -4059,6 +4663,7 @@ const firebaseConfig = {
       }
 
       function controlStop() {
+        playRequestSeq++;
         ytStop();
         if (state.displayAudioActive) {
           sendAvMessage({ type: "AV_STOP", roomCode: state.roomCode });
@@ -4070,11 +4675,15 @@ const firebaseConfig = {
         const caption = document.getElementById("host-monitor-caption");
         const statusEl = document.getElementById("yt-api-status");
         if (!caption || !statusEl) return;
+        const modeHint =
+          state.audioSource === "apple"
+            ? "Ad-free 30s Apple Music previews active (auto-falls back to YouTube if unavailable)."
+            : "YouTube mode active (auto-falls back to 30s Apple previews if a video won't embed).";
         if (state.displayAudioActive) {
-          caption.textContent = "Audio is routed to the Share Screen tab (this Control Screen stays silent).";
+          caption.textContent = `Audio routed to Share Screen. ${modeHint}`;
           if (statusEl.textContent === "Ready") statusEl.textContent = "Routed to Share Screen";
         } else {
-          caption.textContent = "Audio plays from this device. Open Share Screen to stream audio without spoilers.";
+          caption.textContent = `Audio plays from this device. ${modeHint}`;
           if (statusEl.textContent === "Routed to Share Screen") statusEl.textContent = "Ready";
         }
       }
@@ -4099,19 +4708,23 @@ const firebaseConfig = {
               updateHostAudioStatusUI();
             } else if (msg.type === "DISPLAY_YT_STATE") {
               state.displayLastSeenAt = Date.now();
-              state.displayYtIsPaused = msg.status === "paused";
+              state.displayYtIsPaused = msg.status === "paused" || msg.status === "ended";
               const statusEl = document.getElementById("yt-api-status");
+              const isApple = msg.source === "apple";
               if (msg.status === "playing") {
-                statusEl.textContent = "Playing on Share Screen";
+                statusEl.textContent = isApple ? "Apple 30s on Share Screen" : "Playing on Share Screen";
                 updatePauseResumeLabel(false);
               } else if (msg.status === "paused") {
-                statusEl.textContent = "Paused on Share Screen";
+                statusEl.textContent = isApple ? "Paused Apple 30s on Share" : "Paused on Share Screen";
                 updatePauseResumeLabel(true);
               } else if (msg.status === "ended") {
-                statusEl.textContent = "Ended on Share Screen";
+                statusEl.textContent = isApple ? "30s Preview Ended (Share)" : "Ended on Share Screen";
+                updatePauseResumeLabel(true);
               }
             } else if (msg.type === "DISPLAY_YT_ERROR") {
               handleYouTubeError(msg.code);
+            } else if (msg.type === "DISPLAY_APPLE_ERROR") {
+              handleApplePlaybackError(msg.message || "Apple 30s preview failed on Share Screen.");
             }
           }
 
@@ -4126,6 +4739,8 @@ const firebaseConfig = {
             } else if (state.displayAudioEnabledOnThisTab) {
               if (msg.type === "AV_PLAY") {
                 displayPlayTrack(msg.videoId, msg.startSeconds);
+              } else if (msg.type === "AV_PLAY_APPLE") {
+                displayPlayApple(msg.previewUrl, msg.artworkUrl);
               } else if (msg.type === "AV_PAUSE") {
                 displayPause();
               } else if (msg.type === "AV_RESUME") {
@@ -4160,30 +4775,17 @@ const firebaseConfig = {
         if (document.visibilityState === "visible") pingShareScreenFromHost();
       });
 
-      function handleYouTubeError(code) {
-        const track = getSelectedTrack();
-        const trackLabel = track ? `"${track.title}" by ${track.artist}` : "the selected video";
-        let detail = `YouTube Player Error (${code}) on ${trackLabel}.`;
-
-        if (code === 101 || code === 150) {
-          detail = `Embedding is disabled by the video owner (Error ${code}) for ${trackLabel}. Skip this track to keep the round moving.`;
-        } else if (code === 100) {
-          detail = `Video unavailable or private (Error 100) for ${trackLabel}. Skip to the next song.`;
-        } else if (code === 2) {
-          detail = `Invalid YouTube video ID (Error 2) for ${trackLabel}.`;
-        } else if (code === 5) {
-          detail = `HTML5 playback error (Error 5) for ${trackLabel}. Try skipping to the next track.`;
-        }
-
+      function showPlaybackError(detail, statusLabel = "Playback Error") {
         const banner = document.getElementById("yt-error-banner");
         const msg = document.getElementById("yt-error-message");
         msg.textContent = detail;
         banner.classList.remove("hidden");
-        document.getElementById("yt-api-status").textContent = `Error ${code}`;
+        document.getElementById("yt-api-status").textContent = statusLabel;
 
-        // Reset room back to IDLE if it was playing an unplayable video
+        // Reset room back to IDLE if it was playing an unplayable track
         if (state.roomCode && state.roomData && state.roomData.state === "PLAYING") {
           state.activeRoundTrack = null;
+          stopHostTimer();
           dbApi
             .updateRoom(state.roomCode, {
               state: "IDLE",
@@ -4194,6 +4796,48 @@ const firebaseConfig = {
             })
             .catch(() => {});
         }
+      }
+
+      function handleApplePlaybackError(detail) {
+        const track = state.activeRoundTrack || getSelectedTrack();
+        if (!currentPlayTriedFallback && track && track.youtubeVideoId) {
+          currentPlayTriedFallback = true;
+          dispatchYouTubePlay(track.youtubeVideoId, track.startSeconds);
+          return;
+        }
+        showPlaybackError(detail || "Could not play Apple 30s audio preview.", "Audio Error");
+      }
+
+      async function handleYouTubeError(code) {
+        const track = state.activeRoundTrack || getSelectedTrack();
+        const trackLabel = track ? `"${track.title}" by ${track.artist}` : "the selected video";
+
+        // Automatically fall back to an ad-free Apple Music 30-second preview whenever YouTube fails!
+        if (!currentPlayTriedFallback && track && track.title) {
+          currentPlayTriedFallback = true;
+          const mySeq = playRequestSeq;
+          document.getElementById("yt-api-status").textContent = "YouTube failed — trying Apple 30s...";
+          const preview = await lookupApplePreview(track);
+          if (mySeq !== playRequestSeq) return;
+          if (preview && preview.previewUrl) {
+            dispatchApplePlay(preview.previewUrl, preview.artworkUrl, true);
+            return;
+          }
+        }
+
+        let detail = `YouTube Player Error (${code}) on ${trackLabel}, and no Apple 30s preview was found.`;
+
+        if (code === 101 || code === 150) {
+          detail = `Embedding is disabled by the video owner (Error ${code}) for ${trackLabel}, and no Apple 30s fallback was found. Skip this track to keep the round moving.`;
+        } else if (code === 100) {
+          detail = `Video unavailable or private (Error 100) for ${trackLabel}, and no Apple 30s fallback was found. Skip to the next song.`;
+        } else if (code === 2) {
+          detail = `Invalid YouTube video ID (Error 2) for ${trackLabel}, and no Apple 30s fallback was found.`;
+        } else if (code === 5) {
+          detail = `HTML5 playback error (Error 5) for ${trackLabel}, and no Apple 30s fallback was found. Try skipping to the next track.`;
+        }
+
+        showPlaybackError(detail, `Error ${code}`);
       }
 
       function hideYouTubeError() {
@@ -4239,6 +4883,7 @@ const firebaseConfig = {
         playbackStartedAt: null,
         timerInterval: null,
         blurSpoilers: false,
+        audioSource: getSavedAudioSource(),
         displayAudioActive: false,
         displayLastSeenAt: 0,
         displayYtIsPaused: false,
@@ -5118,7 +5763,7 @@ const firebaseConfig = {
         state.activeRoundTrack = { ...track };
         state.lastRevealedTrackId = null;
         hideYouTubeError();
-        controlPlayTrack(track.youtubeVideoId, track.startSeconds);
+        controlPlayTrack(track);
         startHostTimer();
 
         await dbApi.updateRoom(state.roomCode, {
@@ -6284,7 +6929,9 @@ const firebaseConfig = {
           `;
 
           li.querySelector(".track-title").textContent = track.title;
-          li.querySelector(".track-sub").textContent = `${track.artist} · ${formatSeconds(track.startSeconds)}`;
+          li.querySelector(".track-sub").textContent = track.youtubeVideoId
+            ? `${track.artist} · ${formatSeconds(track.startSeconds)}`
+            : `${track.artist} · Apple 30s Preview`;
 
           li.addEventListener("click", (e) => {
             if (e.target.closest(".track-play-btn")) return;
@@ -6469,19 +7116,20 @@ const firebaseConfig = {
         const tracks = arr
           .map((item, idx) => {
             const videoId = extractYouTubeVideoId(item.youtubeVideoId || item.videoId || item.url);
-            if (!videoId) return null;
+            const title = String(item.title || "").trim();
+            if (!videoId && !title) return null;
             return {
               id: String(item.id || `custom_${Date.now()}_${idx}`),
-              title: String(item.title || `Track ${idx + 1}`).trim(),
+              title: title || `Track ${idx + 1}`,
               artist: String(item.artist || "Unknown Artist").trim(),
-              youtubeVideoId: videoId,
+              youtubeVideoId: videoId || "",
               startSeconds: Math.max(0, Math.floor(Number(item.startSeconds) || 0)),
             };
           })
           .filter(Boolean);
 
         if (!tracks.length) {
-          throw new Error("JSON parsed, but no valid tracks with YouTube video IDs were found.");
+          throw new Error("JSON parsed, but no valid tracks (with title or YouTube video ID) were found.");
         }
         return { name: playlistName, theme, description, tracks };
       }
@@ -6502,7 +7150,7 @@ const firebaseConfig = {
           '      "id": "1",',
           '      "title": "Song Title",',
           '      "artist": "Artist Name",',
-          '      "youtubeVideoId": "11-character YouTube video ID",',
+          '      "youtubeVideoId": "11-character YouTube video ID (or empty string if unsure)",',
           '      "startSeconds": 0',
           "    }",
           "  ]",
@@ -6511,7 +7159,7 @@ const firebaseConfig = {
           "Rules:",
           "- Include a clear, concise \"description\" explaining the theme or hidden connection so the DJ understands it even if the title is playful or cryptic.",
           "- Include a short comma-separated \"theme\" tag list (3-5 keywords) for searching—do not repeat the user's raw prompt.",
-          "- Use real, verified YouTube video IDs (official music videos or official audio tracks that allow embedding). Do not invent or guess video IDs.",
+          "- Include a real, verified YouTube video ID only if you are certain it exists and allows embedding; otherwise set youtubeVideoId to \"\" (the app automatically plays ad-free 30-second Apple Music audio previews). NEVER invent or guess a YouTube video ID.",
           "- Always set startSeconds to 0 so every song starts from the beginning.",
           `- Include ${count} distinct songs by different artists whenever possible.`,
         ].join("\n");
@@ -7578,9 +8226,32 @@ const firebaseConfig = {
         });
         document.getElementById("btn-save-description").addEventListener("click", handleSavePlaylistDescription);
 
+        const audioSourceSelect = document.getElementById("host-audio-source");
+        if (audioSourceSelect) {
+          audioSourceSelect.value = state.audioSource;
+          updateHostAudioStatusUI();
+          audioSourceSelect.addEventListener("change", (e) => {
+            state.audioSource = e.target.value === "apple" ? "apple" : "youtube";
+            try {
+              localStorage.setItem(AUDIO_SOURCE_KEY, state.audioSource);
+            } catch {
+              // Ignore storage quota errors
+            }
+            updateHostAudioStatusUI();
+          });
+        }
+
         document.getElementById("btn-pause-resume").addEventListener("click", () => {
           if (state.displayAudioActive) {
             if (state.displayYtIsPaused) {
+              controlResume();
+            } else {
+              controlPause();
+            }
+            return;
+          }
+          if (hostActiveBackend === "apple") {
+            if (hostAppleAudio.paused || hostAppleAudio.ended) {
               controlResume();
             } else {
               controlPause();
@@ -7785,6 +8456,12 @@ const firebaseConfig = {
 
           if (state.displayAudioEnabledOnThisTab) {
             getAudioCtx();
+            // Prime HTML5 audio element inside the click gesture so Share Screen can play Apple previews cleanly
+            try {
+              displayAppleAudio.load();
+            } catch {
+              // Ignore prime error
+            }
             if (ytApiReady) mountDisplayYouTubePlayer();
             btn.textContent = "Audio Active on Share Screen";
             btn.className = "btn btn-success";
